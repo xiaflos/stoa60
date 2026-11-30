@@ -104,17 +104,23 @@ export const events: Event[] = [
     "date": "2026-12-05",
     "bands": [
       "Terror Detonator",
-      "TBA"
+      "Bombed Remains"
     ],
-    "rawTitle": "Terror Detonator, TBA",
+    "rawTitle": "Terror Detonator, Bombed Remains",
     "eventType": "gig",
     "location": "underground",
     "organiser": [
       "stoa60"
     ],
-    "poster": "",
+    "poster": "2026-2027/2026-12-05_terrordetonator-bombedremains.jpg",
     "bandLinks": {
-      "Terror Detonator": "https://terrordetonatorthrash.bandcamp.com/"
+      "Terror Detonator": "https://terrordetonatorthrash.bandcamp.com",
+      "Bombed Remains": "https://bombedremains.bandcamp.com"
+    },
+    "mailIntro": "Τηλεκατεθυνόμενη thrash hardcore crust φιέστα με :",
+    "bandDescriptions": {
+      "Terror Detonator": "thrash metal από Αθήνα",
+      "Bombed Remains": "hardcore / crust από Ηράκλειο"
     }
   },
   {
