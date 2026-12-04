@@ -101,6 +101,25 @@ export const events: Event[] = [
     }
   },
   {
+    "date": "2026-12-12",
+    "bands": [
+      "Babibis",
+      "Dros",
+      "Πανθεμ",
+      "χα.ος"
+    ],
+    "rawTitle": "Babibis, Dros, Πανθεμ, χα.ος",
+    "eventType": "gig",
+    "location": "underground",
+    "organiser": [
+      "stoa60"
+    ],
+    "poster": "",
+    "bandLinks": {
+      "Babibis": "https://www.youtube.com/channel/UCBRvKByzRPqt3ZdZo6T2x9g"
+    }
+  },
+  {
     "date": "2026-12-05",
     "bands": [
       "Terror Detonator",
