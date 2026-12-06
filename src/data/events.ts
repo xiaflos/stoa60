@@ -104,19 +104,22 @@ export const events: Event[] = [
     "date": "2026-12-12",
     "bands": [
       "Babibis",
-      "Dros",
       "Πανθεμ",
-      "χα.ος"
+      "Dros",
+      "χα.ος",
+      "Lyricbomb"
     ],
-    "rawTitle": "Babibis, Dros, Πανθεμ, χα.ος",
+    "rawTitle": "Babibis, Πανθεμ, Dros, χα.ος, Lyricbomb",
     "eventType": "gig",
     "location": "underground",
     "organiser": [
       "stoa60"
     ],
-    "poster": "",
+    "poster": "2026-2027/2026-12-12_babibis-panthem-dros-xaos.jpg",
     "bandLinks": {
-      "Babibis": "https://www.youtube.com/channel/UCBRvKByzRPqt3ZdZo6T2x9g"
+      "Babibis": "https://www.youtube.com/channel/UCBRvKByzRPqt3ZdZo6T2x9g",
+      "χα.ος": "https://www.youtube.com/@xa.os20",
+      "Lyricbomb": "https://www.youtube.com/@lyricbomb5963"
     }
   },
   {
