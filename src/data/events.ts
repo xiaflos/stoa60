@@ -30,7 +30,24 @@ export interface Event {
 
 export const events: Event[] = [
   {
-    "date": "2027-01-30",
+    "date": "2027-02-20",
+    "bands": [
+      "Trommara",
+      "TBA"
+    ],
+    "rawTitle": "Trommara, TBA",
+    "eventType": "gig",
+    "location": "underground",
+    "organiser": [
+      "stoa60"
+    ],
+    "poster": "",
+    "bandLinks": {
+      "Trommara": "https://trommara.bandcamp.com/album/trommara"
+    }
+  },
+  {
+    "date": "2027-02-06",
     "bands": [
       "Leatherhead",
       "TBA"
@@ -101,15 +118,49 @@ export const events: Event[] = [
     }
   },
   {
+    "date": "2026-12-31",
+    "bands": [
+      "Holocausts"
+    ],
+    "rawTitle": "Holocausts",
+    "eventType": "gig",
+    "location": "underground",
+    "organiser": [
+      "stoa60"
+    ],
+    "poster": "",
+    "bandLinks": {
+      "Holocausts": "https://holocausts.bandcamp.com/"
+    }
+  },
+  {
+    "date": "2026-12-19",
+    "bands": [
+      "Cha cha ra",
+      "George Klados",
+      "Olla Via"
+    ],
+    "rawTitle": "Cha cha ra, George Klados, Olla Via",
+    "eventType": "gig",
+    "location": "underground",
+    "organiser": [
+      "stoa60"
+    ],
+    "poster": "",
+    "bandLinks": {
+      "Cha cha ra": "https://cachara.bandcamp.com/album/cycling-backwards-living-four-worlds",
+      "Olla Via": "https://ollavia.bandcamp.com/"
+    }
+  },
+  {
     "date": "2026-12-12",
     "bands": [
       "Babibis",
       "Πανθεμ",
-      "Dros",
-      "χα.ος",
-      "Lyricbomb"
+      "Lyric Bomb",
+      "Dros"
     ],
-    "rawTitle": "Babibis, Πανθεμ, Dros, χα.ος, Lyricbomb",
+    "rawTitle": "Babibis, Πανθεμ, Lyric Bomb, Dros",
     "eventType": "gig",
     "location": "underground",
     "organiser": [
@@ -118,8 +169,8 @@ export const events: Event[] = [
     "poster": "2026-2027/2026-12-12_babibis-panthem-dros-xaos.jpg",
     "bandLinks": {
       "Babibis": "https://www.youtube.com/channel/UCBRvKByzRPqt3ZdZo6T2x9g",
-      "χα.ος": "https://www.youtube.com/@xa.os20",
-      "Lyricbomb": "https://www.youtube.com/@lyricbomb5963"
+      "Πανθεμ": "https://events.musicofourdesire.com/artist/panthem",
+      "Lyric Bomb": "https://www.youtube.com/@lyricbomb5963"
     }
   },
   {
