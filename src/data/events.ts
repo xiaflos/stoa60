@@ -64,6 +64,22 @@ export const events: Event[] = [
     }
   },
   {
+    "date": "2027-01-31",
+    "bands": [
+      "Holocausts"
+    ],
+    "rawTitle": "Holocausts",
+    "eventType": "gig",
+    "location": "underground",
+    "organiser": [
+      "stoa60"
+    ],
+    "poster": "",
+    "bandLinks": {
+      "Holocausts": "https://holocausts.bandcamp.com/"
+    }
+  },
+  {
     "date": "2027-01-23",
     "bands": [
       "Death Drive",
@@ -118,19 +134,19 @@ export const events: Event[] = [
     }
   },
   {
-    "date": "2026-12-31",
+    "date": "2026-12-23",
     "bands": [
-      "Holocausts"
+      "Strangers on a Train"
     ],
-    "rawTitle": "Holocausts",
-    "eventType": "gig",
+    "rawTitle": "Strangers on a Train",
+    "eventType": "Screening",
     "location": "underground",
     "organiser": [
       "stoa60"
     ],
     "poster": "",
-    "bandLinks": {
-      "Holocausts": "https://holocausts.bandcamp.com/"
+    "bandDescriptions": {
+      "Strangers on a Train": "Alfred Hitchcock · 20:00"
     }
   },
   {
@@ -150,6 +166,22 @@ export const events: Event[] = [
     "bandLinks": {
       "Cha cha ra": "https://cachara.bandcamp.com/album/cycling-backwards-living-four-worlds",
       "Olla Via": "https://ollavia.bandcamp.com/"
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "bands": [
+      "Ghost Dog: The Way of the Samurai"
+    ],
+    "rawTitle": "Ghost Dog: The Way of the Samurai",
+    "eventType": "Screening",
+    "location": "underground",
+    "organiser": [
+      "stoa60"
+    ],
+    "poster": "",
+    "bandDescriptions": {
+      "Ghost Dog: The Way of the Samurai": "Jim Jarmusch · 20:00"
     }
   },
   {
@@ -174,6 +206,22 @@ export const events: Event[] = [
     }
   },
   {
+    "date": "2026-12-09",
+    "bands": [
+      "Wild Zero"
+    ],
+    "rawTitle": "Wild Zero",
+    "eventType": "Screening",
+    "location": "underground",
+    "organiser": [
+      "stoa60"
+    ],
+    "poster": "",
+    "bandDescriptions": {
+      "Wild Zero": "Tetsuro Takeuchi · 20:00"
+    }
+  },
+  {
     "date": "2026-12-05",
     "bands": [
       "Terror Detonator",
@@ -194,6 +242,22 @@ export const events: Event[] = [
     "bandDescriptions": {
       "Terror Detonator": "thrash metal από Αθήνα",
       "Bombed Remains": "hardcore / crust από Ηράκλειο"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "bands": [
+      "The Land of the Sons"
+    ],
+    "rawTitle": "The Land of the Sons",
+    "eventType": "Screening",
+    "location": "underground",
+    "organiser": [
+      "stoa60"
+    ],
+    "poster": "",
+    "bandDescriptions": {
+      "The Land of the Sons": "Claudio Cupellini · 20:00"
     }
   },
   {
