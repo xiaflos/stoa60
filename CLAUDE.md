@@ -12,7 +12,8 @@ Underground music venue website — Heraklion, Crete. 10+ years, hundreds of gig
 - **Framework:** Astro 7.x (static output)
 - **Styling:** Tailwind CSS v4 with `@tailwindcss/vite`
 - **Fonts:** Road Rage (headings) and JetBrains Mono Variable (body) via `@fontsource*`;
-  Bahnschrift loaded from a local `.ttf` with an `@font-face` in `global.css`
+  Bahnschrift loaded from a local `.woff2` (subset of the `.ttf`) with an
+  `@font-face` in `global.css`
 - **Deploy:** Netlify (newsletter uses Netlify Forms)
 - **Images:** Astro Image with Sharp optimizer
 
@@ -42,7 +43,8 @@ src/
 ├── assets/
 │   ├── images/posters/   292 posters in season folders (2015-2016 … 2025-2026)
 │   │                     plus Upcoming/
-│   ├── fonts/            bahnschrift.ttf
+│   ├── fonts/            bahnschrift.woff2 (served; Latin+Greek subset of
+│   │                     bahnschrift.ttf, which is kept only as its source)
 │   └── ui/               barcode.svg, symbol.svg, symbolWhite.svg
 └── styles/          global.css (theme + tailwind)
 ```

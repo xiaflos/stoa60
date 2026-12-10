@@ -22,13 +22,13 @@ const wideBgImage = mobileBgWide ? await getImage({src: bgWide, format:'jpg'}) :
 ---
 
 <!doctype html>
-<html lang="en" class:list={["scroll-smooth", desktopNoScroll && "no-page-scroll"]}>
+<html lang="el" class:list={["scroll-smooth", desktopNoScroll && "no-page-scroll"]}>
 	<BaseHead pageTitle={title} pageDescription={description} shareImage={shareImage} ogType={ogType}/>
 	{mobileBgWide && wideBgImage && (
 		<style set:html={`@media (max-width: 767px) { body { background-image: url(${wideBgImage.src}) !important; } }`}></style>
 	)}
 	{desktopNoScroll && (
-		<style>@media (min-width: 850px) { body { scrollbar-width: none; -ms-overflow-style: none; } body::-webkit-scrollbar { display: none; } }</style>
+		<style>@media (min-width: 850px) and (min-height: 800px) { body { scrollbar-width: none; } body::-webkit-scrollbar { display: none; } }</style>
 	)}
 	<body style=`background-image: url(${backgroundImage.src})` class:list={["bg-cover bg-top bg-no-repeat bg-fixed max-md:!bg-scroll box-border", tileBgOnMobile && "max-md:!bg-auto max-md:!bg-repeat"]}>
 		<!-- Background noise effect -->

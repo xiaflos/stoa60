@@ -1,9 +1,12 @@
 @import "tailwindcss";
 @plugin "tailwindcss-noise";
 
+/* bahnschrift.woff2 is generated from bahnschrift.ttf (the source, not served):
+   variable weights kept, subset to Latin (incl. Extended-A/B), Greek (incl.
+   Extended), general punctuation, currency signs and arrows. 361 KB → 97 KB. */
 @font-face {
     font-family: 'Bahnschrift';
-    src: url('../assets/fonts/bahnschrift.ttf') format('truetype');
+    src: url('../assets/fonts/bahnschrift.woff2') format('woff2');
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;
@@ -37,7 +40,9 @@
     --text-32: 2rem;
     --text-24: 1.5rem;
     --text-20: 1.25rem;
+    --text-18: 1.125rem;
     --text-16: 1rem;
+    --text-14: 0.875rem;
     --text-12: 0.75rem;
 
     /* BREAKPOINTS */
@@ -53,25 +58,60 @@ a, button, [role="button"], .cursor-pointer, label[for], summary {
     cursor: url('/horns.png?v=3') 5 2, pointer;
 }
 
-/* Match page background to prevent white flash on mobile overscroll */
+/* Match page background to prevent white flash on mobile overscroll.
+   color-scheme: dark gives native controls and scrollbars their dark look. */
 html {
     background-color: var(--color-base-100);
+    color-scheme: dark;
 }
 
 
 /* Hide scrollbar while keeping scroll functionality */
 .scrollbar-none {
-    scrollbar-width: none;        /* Firefox */
-    -ms-overflow-style: none;     /* IE/Edge */
+    scrollbar-width: none;        /* Firefox, Chrome, Edge */
 }
 .scrollbar-none::-webkit-scrollbar {
-    display: none;                /* Chrome/Safari */
+    display: none;                /* Safari */
 }
 
-@media (min-width: 850px) {
+/* Home page: fixed, non-scrolling layout on wide screens — but only when the
+   window is also tall enough for the poster, newsletter and footer. On short
+   or zoomed-in windows the page scrolls normally, so nothing is cut off.
+   Keep in step with the scrollbar rule in Layout.astro. */
+@media (min-width: 850px) and (min-height: 800px) {
     html.no-page-scroll {
         overflow: hidden;
     }
+}
+
+/* Fullscreen poster viewer: a native <dialog> opened with showModal(), which
+   keeps focus inside it, makes the page behind inert and closes on Escape.
+   Used on the home, gig and posters pages. */
+dialog.lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(0 0 0 / 0.9);
+    color: #fff;
+}
+dialog.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+dialog.lightbox::backdrop {
+    background: transparent;
+}
+
+/* No page scroll behind an open lightbox */
+html:has(dialog[open]) {
+    overflow: hidden;
 }
 
 

@@ -14,14 +14,8 @@ import ImageContainer from "../../components/elements/ImageContainer.astro";
 import LanguageToggle from "../../components/elements/LanguageToggle.astro";
 import { events, type Event } from "../../data/events.ts";
 import { hasGigPage, gigSlug } from "../../data/gigPages.ts";
+import { postersByPath, fullSizeSrc } from "../../data/posterImages.ts";
 import { getImage } from "astro:assets";
-
-const posterImages = import.meta.glob<{ default: ImageMetadata }>(
-    "../../assets/images/posters/**/*.{jpg,jpeg,png}",
-    { eager: true }
-);
-const posterFor = (poster: string) =>
-    posterImages[`../../assets/images/posters/${poster}`]?.default;
 
 // getStaticPaths runs in isolation: it can use imports, but not constants
 // defined elsewhere in this file. The page rule lives in data/gigPages.ts.
@@ -32,8 +26,9 @@ export function getStaticPaths() {
 }
 
 const { ev } = Astro.props as { ev: Event };
-const poster = posterFor(ev.poster);
+const poster = postersByPath[ev.poster];
 if (!poster) throw new Error(`gigs: poster file not found for ${ev.date}: ${ev.poster}`);
+const posterFull = await fullSizeSrc(poster);
 
 // ── Date ────────────────────────────────────────────────────────────────
 const [y, m, d] = ev.date.split("-");
@@ -123,8 +118,9 @@ const shareImage = {
             <button type="button" id="gig-poster-btn"
                     class="gig-poster block w-full max-w-[19rem] min-[850px]:max-w-none shrink-0 self-start cursor-pointer hover:opacity-80 transition-opacity"
                     style={`--ar:${(poster.width / poster.height).toFixed(4)}`}
-                    aria-label="View poster fullscreen">
-                <ImageContainer src={poster} alt={shareImage.alt} />
+                    data-full={posterFull}
+                    aria-label={`View fullscreen — ${shareImage.alt}`}>
+                <ImageContainer src={poster} alt={shareImage.alt} sizes="(min-width: 850px) 38rem, 19rem" priority />
             </button>
         </div>
 
@@ -171,34 +167,28 @@ const shareImage = {
     </Container>
 
     <!-- Fullscreen poster (same markup and behaviour as the home page's #hero-lightbox) -->
-    <div id="gig-lightbox" class="fixed inset-0 bg-black/90 z-50 items-center justify-center" style="display:none" role="dialog" aria-modal="true" aria-label="Poster fullscreen view">
-        <button id="gig-lightbox-close" class="absolute top-4 right-4 text-white text-4xl font-grunge hover:opacity-70 z-10" aria-label="Close lightbox">&times;</button>
-        <img id="gig-lightbox-img" src="" alt={shareImage.alt} class="max-h-[90vh] max-w-[85vw] object-contain" />
-    </div>
+    <dialog id="gig-lightbox" class="lightbox" aria-label="Poster fullscreen view">
+        <button type="button" id="gig-lightbox-close" class="absolute top-4 right-4 text-white text-4xl font-grunge hover:opacity-70 z-10" aria-label="Close lightbox">&times;</button>
+        <img id="gig-lightbox-img" alt={shareImage.alt} class="max-h-[90vh] max-w-[85vw] object-contain" />
+    </dialog>
 </Layout>
 
 <script>
-    const lightbox = document.getElementById("gig-lightbox") as HTMLElement | null;
+    // Native <dialog>: Escape, focus trap and inert page come from showModal().
+    const lightbox = document.getElementById("gig-lightbox") as HTMLDialogElement | null;
     const img      = document.getElementById("gig-lightbox-img") as HTMLImageElement | null;
     const closeBtn = document.getElementById("gig-lightbox-close");
     const btn      = document.getElementById("gig-poster-btn");
 
     if (lightbox && img && closeBtn && btn) {
-        const open = () => {
-            const poster = btn.querySelector("img");
-            img.src = poster?.currentSrc || poster?.getAttribute("src") || "";
-            lightbox.style.display = "flex";
+        btn.addEventListener("click", () => {
+            img.src = btn.dataset.full ?? "";
+            lightbox.showModal();
             closeBtn.focus();
-        };
-        const close = () => {
-            if (lightbox.style.display === "none") return;
-            lightbox.style.display = "none";
-            btn.focus();
-        };
-        btn.addEventListener("click", open);
-        closeBtn.addEventListener("click", close);
-        lightbox.addEventListener("click", (e) => { if (e.target === lightbox) close(); });
-        window.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+        });
+        closeBtn.addEventListener("click", () => lightbox.close());
+        lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+        lightbox.addEventListener("close", () => btn.focus());
     }
 </script>
 

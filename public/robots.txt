@@ -1,4 +1,19 @@
+# Search engines and AI search/answer tools: welcome everywhere.
 User-agent: *
 Allow: /
+
+# AI model-training crawlers: please do not use this site for training.
+# (AI search bots such as OAI-SearchBot, ChatGPT-User, PerplexityBot and
+# Claude-SearchBot are not listed, so they fall under the rule above.)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: cohere-training-data-crawler
+Disallow: /
 
 Sitemap: https://stoa60.net/sitemap-index.xml

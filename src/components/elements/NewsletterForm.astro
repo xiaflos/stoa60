@@ -13,16 +13,21 @@
         <!-- Netlify requires this hidden field for static site forms -->
         <input type="hidden" name="form-name" value="newsletter" />
         <!-- Honeypot field — hidden from real users, catches bots -->
-        <p class="hidden"><input name="bot-field" /></p>
+        <p class="hidden"><input name="bot-field" tabindex="-1" autocomplete="off" /></p>
 
-        <input
-            type="email"
-            name="email"
-            placeholder="your@email.com"
-            required
-            data-i18n-placeholder="hero.placeholder"
-            class="min-w-0 flex-1 px-4 py-2 border-2 border-base-900 bg-transparent text-base-900 font-mono placeholder:text-base-700 focus:outline-none focus:ring-2 focus:ring-base-900"
-        />
+        <label class="min-w-0 flex-1">
+            <span class="sr-only" data-i18n="hero.email_label">Your email address</span>
+            <input
+                type="email"
+                name="email"
+                placeholder="your@email.com"
+                required
+                autocomplete="email"
+                spellcheck="false"
+                data-i18n-placeholder="hero.placeholder"
+                class="w-full px-4 py-2 border-2 border-base-900 bg-transparent text-base-900 font-mono placeholder:text-base-700 focus:outline-none focus:ring-2 focus:ring-base-900"
+            />
+        </label>
         <button
             type="submit"
             class="px-4 py-2 bg-base-900 text-base-100 font-grunge text-xl hover:opacity-80 transition-opacity whitespace-nowrap"
@@ -31,20 +36,35 @@
             Subscribe
         </button>
     </form>
+    <!-- Result of a submit (sent / error); a live region, so screen readers announce it -->
+    <p class="newsletter-status text-base-900 font-bahnschrift font-bold text-center text-sm uppercase tracking-wide empty:hidden" role="status" aria-live="polite"></p>
 </div>
 
 <script>
     import { getLang, applyTranslations } from "../../i18n/i18n";
 
+    // Show a translated message in every newsletter block on the page
+    // (mobile and desktop copies) and re-apply the current language.
+    function setStatus(wrapper: Element, key: string, isError: boolean) {
+        const status = wrapper.querySelector<HTMLElement>(".newsletter-status");
+        if (!status) return;
+        status.dataset.i18n = key;
+        status.classList.toggle("pt-2", isError);
+        status.classList.toggle("pt-6", !isError);
+        applyTranslations(getLang());
+    }
+
     document.querySelectorAll<HTMLFormElement>(".newsletter-form").forEach(form => {
         const wrapper = form.closest(".newsletter-wrapper") as HTMLElement;
+        const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
 
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
-            const btn = form.querySelector("button") as HTMLButtonElement;
             btn.disabled = true;
-            btn.textContent = "...";
+            btn.setAttribute("aria-busy", "true");
+            btn.classList.add("opacity-60");
 
+            let ok = false;
             try {
                 const body = new URLSearchParams(new FormData(form) as any).toString();
                 const res = await fetch("/", {
@@ -52,20 +72,26 @@
                     headers: { "Content-Type": "application/x-www-form-urlencoded" },
                     body,
                 });
-
-                if (res.ok) {
-                    // Update all newsletter wrappers so both mobile & desktop show confirmation
-                    document.querySelectorAll(".newsletter-wrapper").forEach(w => {
-                        w.innerHTML = `<p class="text-base-900 font-bahnschrift font-bold text-center text-sm uppercase tracking-wide pt-6 whitespace-nowrap" data-i18n="hero.subscribed">You'll be notified in the next few days.</p>`;
-                    });
-                    applyTranslations(getLang());
-                } else {
-                    btn.disabled = false;
-                    btn.textContent = "Retry";
-                }
+                ok = res.ok;
             } catch {
-                btn.disabled = false;
-                btn.textContent = "Retry";
+                ok = false;
+            }
+
+            btn.disabled = false;
+            btn.removeAttribute("aria-busy");
+            btn.classList.remove("opacity-60");
+
+            if (ok) {
+                // Both newsletter blocks (mobile & desktop) show the confirmation
+                document.querySelectorAll(".newsletter-wrapper").forEach(w => {
+                    w.querySelector("form")?.remove();
+                    setStatus(w, "hero.subscribed", false);
+                });
+                // The focused button is gone with the form: move focus to the message
+                const status = wrapper.querySelector<HTMLElement>(".newsletter-status");
+                if (status) { status.tabIndex = -1; status.focus(); }
+            } else {
+                setStatus(wrapper, "hero.subscribe_error", true);
             }
         });
     });

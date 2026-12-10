@@ -10,20 +10,20 @@ import { Image } from "astro:assets";
 
 // database
 import { events } from "../../data/events.ts";
+import { postersByPath as posterMap, fullSizeSrc } from "../../data/posterImages.ts";
+import { translations } from "../../i18n/translations.ts";
 
-// Load all poster images into a path→ImageMetadata lookup
-const posterGlob = import.meta.glob<{ default: ImageMetadata }>(
-    "../../assets/images/posters/**/*.{jpg,jpeg,png}",
-    { eager: true }
-);
-const posterMap: Record<string, ImageMetadata> = {};
-for (const [path, mod] of Object.entries(posterGlob)) {
-    const key = path.replace("../../assets/images/posters/", "");
-    posterMap[key] = mod.default;
-}
+// Thumbnails: a few small widths instead of the full-size poster.
+// sizes ≈ one grid column: 4 per row from lg, 3 from md, 2 on phones.
+const THUMB_SIZES = "(min-width: 1440px) 17vw, (min-width: 1200px) 20vw, (min-width: 768px) 26vw, 46vw";
+const thumbWidths = (img: ImageMetadata) => {
+    const ws = [300, 450, 600].filter(w => w < img.width);
+    return ws.length ? ws : [img.width];
+};
 
 interface PosterEntry {
     image: ImageMetadata;
+    full: string;       // fullscreen (lightbox) version
     date: string;
     rawTitle: string;
     location: string;
@@ -43,17 +43,18 @@ function dateToSeason(dateStr: string): string {
 }
 
 // Build full poster list from database (events already newest-first)
-const allPosters: PosterEntry[] = events
+const allPosters: PosterEntry[] = await Promise.all(events
     .filter(e => e.poster && posterMap[e.poster])
-    .map(e => ({
+    .map(async e => ({
         image:     posterMap[e.poster],
+        full:      await fullSizeSrc(posterMap[e.poster]),
         date:      e.date,
         rawTitle:  e.rawTitle,
         location:  e.location,
         organiser: e.organiser,
         eventType: e.eventType,
         bands:     e.bands,
-    }));
+    })));
 
 // Unique sorted band list for autocomplete (exclude placeholder "TBA")
 const allBands: string[] = [...new Set(
@@ -106,56 +107,9 @@ const festivalPosters   = allPosters.filter(p =>
     )
 );
 
-// Georgiadis Park description
-const georgiadisIntro = {
-    el: "Το πάρκο Γεωργιάδη βρίσκεται στην καρδιά της πόλης και αποτελεί μία ανάσα πρασίνου μέσα στην εμπορική τσιμεντούπολη του κέντρου. Υπήρξε ένας αναγκαίος χώρος πολιτιστικής ζωής φιλοξενώντας ένα τεράστιο εύρος εκδηλώσεων από πολλούς και ετερόκλητους φορείς της πόλης του Ηρακλείου.",
-    en: "Georgiadis Park lies at the heart of the city, a rare patch of green breathing room amid the commercial concrete maze of the city centre. For years it has served as a vital hub of cultural life, opening its grounds to an eclectic mix of events organized by the many and varied groups that make up the fabric of Heraklion.",
-};
-const georgiadisBody = {
-    el: `Το 2017 ο δήμος ανακοινώνει το σχέδιο μίας τελείως πρόχειρης και επικύνδινης ανάπλασης. Ο αγώνας για τον βασικότερο πνεύμονα της πόλης γεννάει τις Φυλές του Πάρκου, μία ανοιχτή συνέλευση που αναλαμβάνει τη προστασία του, τη νομική υπεράσπιση και τη διαχείριση του. Το διάστημα που περνάει η κινητοποίηση είναι έντονη, συμβαίνουν μεγάλες πορείες και αυτό φέρνει μία τρομερή δυναμική στις εκδηλώσεις, αλλά και στην γενικότερη οικειοποίηση, διαμόρφωση και αντίληψη του χώρου αυτού ως κοινό. Η ομάδα της στοάς60 έκανε την παρθενική της εκδήλωση στο πάρκο τον μακρινό Οκτώβρη του 2015, πριν καν στηθεί το υπόγειο στη Καλοκαιρινού και κατά τη διάρκεια της κινητοποίησης του 2018 ήταν πάλι εκεί και έστησε μια σειρά προβολές και αξιομνημόνευτα λάϊβ.
-
-Τον Οκτώβρη του 2019, μετά από το πιο όμορφο καλοκαίρι του Πάρκου, με τη δικαστική διαμάχη να τραβάει, ο δήμος, ο εργολάβος μαζί με τα ΜΑΤ αποφασίζουν να προχωρήσουν με τα έργα της ανάπλασης. Την ημέρα εκείνη η ευρύτερη κοινότητα που ενώθηκε γύρω από αυτό τον αγώνα, θα κοντραριστεί σώμα με σώμα με τους αστυνομικούς, θα κερδίσει τη συγκεκριμένη μάχη, αλλά δεν θα αντέξει στην καθημερινότητα της επιβολής της αστυνομιας και των εκσαφέων τους. Το πάρκο περυτιλίγεται με λαμαρίνες και θα περάσουν 2-3 χρόνια και κάμποση καραντίνα μέχρι να το ξαναδούμε. Όταν αυτό πλέον άνοιξε, με ένα τελείως διαφορετικό καθεστώς. Στο βασικό χώρο που φιλοξενούνταν λάϊβ έχει πλέον τις τεράστιες ομπρέλες του καφέ που εκμεταλλεύεται ιδιώτης, υπάρχει ένας σεκιουριτάς μόνιμα στο χώρο και το καθεστώς άδειας καθορίζεται από την αναπαραγωγική σεζόν διαφόρων πτηνών.`,
-    en: `In 2017, the municipality announced plans for a hasty and ill-conceived renovation. The struggle to defend the city's primary green lung gave birth to the Φυλές του Πάρκου (Tribes of the Park) — an open assembly that took on its protection, its legal defence, and its management. Large marches took place, bringing tremendous momentum to the events held there, as well as to the broader appropriation, shaping, and understanding of this space as a common. Stoa60 held its very first event there back in 2015, even before the underground venue on Kalokerinou Street had been set up, and during the mobilization of 2018 they were there again, staging a series of screenings and memorable live shows.
-
-In October 2019, following the most active summer the park had seen in terms of cultural life, with the legal battle still dragging on, the municipality, the contractor, and the riot police decided to push ahead with the renovation works. On that day, the wider community that had united around this struggle clashed with the police, won that particular battle — but could not hold out against the daily pressure of police enforcement and their excavators. The park was wrapped in corrugated iron sheeting, and it would take two to three years and a good stretch of lockdown before we would see it again. When it finally reopened, it did so under an entirely different regime. The main space that used to host live music now holds the massive umbrellas of a café operated by a private individual; there is a security guard permanently stationed on the premises; and the conditions for obtaining a permit are now dictated by the breeding season of various bird species.`,
-};
-
-// Xenia description
-const xeniaText = {
-    el: `Μερικά χρόνια μετά την ανάπλαση της παραλιακής του Ηρακλείου και το κλείσιμο του ξενοδοχείου από του οποίου πήρε το όνομα η συγκεκριμένη τοποθεσία, μια μικρή απλωσιά εμφανίστηκε μόλις 10 λεπτά από το κέντρο της πόλης. Το παραθαλλάσιο αμφιθεατρικό του "ξενία" έγινε για μια 5ετία τόπος συνάντησης μιας μεγάλης κοινότητας. Τα πάρτυ στις αρχές και τα τέλη του Καλοκαιριού από το 2016 μέχρι το 2018 είχαν γίνει εβδομαδιαία. Αυτοργανωμένες ομάδες της πόλης, φοιτητικοί σύλλογοι ή απλά παρέες που βολόδερναν κάθε βράδυ εκεί, οικειοποιήθηκαν το χώρο και όλο αυτό άρχισε σιγά σιγά να "ξενίζει". Τα τοπικά μίντια δημιούργησαν το κλίμα, διάφοροι κάτοικοι ξεκίνησαν τις καταγγελίες και το 2018 ο κύκλος του Ξενία έκλεισε.`,
-    en: `A few years after the renovation of Heraklion's waterfront and the shut-down of the hotel that gave this particular spot its name, a small open expanse appeared just 10 minutes from the city centre. The seaside amphitheatre known as "Xenia" spent the better part of five years as a meeting point for a large and sprawling community. What began as parties at the bookends of summer gradually turned into a weekly ritual, running from 2016 through to 2018. Self-organized city collectives, student associations, and loose groups of people who simply found themselves there night after night made the space their own — and it was precisely this slow, organic takeover that started to rub certain people the wrong way. Local media worked to build a narrative around it, residents began lodging formal complaints, and by 2018 the Xenia era had run its course.`,
-};
-
-// BA2037 description
-const ba2037Intro = {
-    el: "Η ΒΑ2037 λειτούργησε από τα τέλη του '18 μέχρι περίπου το 2021, υπήρξε οργανικό κομμάτι της στοάς60 με αρκετά κοινά μέλη και επικεντρωνόταν στον ηλεκτρονικό και πειραματικό ήχο. Ακολουθεί το αυτοπαρουσιαστικό της κείμενο.",
-    en: "BA2037 was active from late 2018 until roughly 2022. An integral part of Stoa60 with several shared members, focused on electronic and experimental sound. This is how they introduced themselves back in the day.",
-};
-
-const ba2037Quote = {
-    el: `Η ομάδα αποτελείται από μουσικούς, μουσικόφιλους και Djs με κοινή επιθυμία να βρούμε χώρο και χρόνο στο Ηράκλειο να ακούσουμε /παίξουμε / χορέψουμε / αναπαράγουμε τη μουσική που γουστάρουμε. Κινούμαστε στον ωκεανό της ηλεκτρονικής και πειραματικής μουσικής και θα θελαμε να προσεγγίσουμε τα βάθη της.
-
-Επιδιώκουμε να δώσουμε χώρο σε μουσική η οποία δεν ακούγεται σε μέρη που συχνά διασκεδάζουμε, δεν προωθείται από την κυρίαρχη μουσική βιομηχανία και πολλές φορές ειναι αποτελεσμα αυτοσχεδιασμού και πειραματισμού. Σκοπεύουμε στην ανάδειξη και ανακάλυψη διαφόρων και διαφορετικών αισθήσεων, αισθητικών, τρόπων απόλαυσης και επικοινωνίας, τρόπων δημιουργίας και έκφρασης γύρω από την ηλεκτρονική και πειραματική μουσική.
-
-Στόχος μας είναι η διοργάνωση μουσικών εκδηλώσεων και η συνεργασία με άλλους ανάλογους χώρους και πρωτοβουλίες στο Ηρακλειο με κοινές επιδιώξεις, τρόπους λειτουργίας και ύπαρξης.
-
-Υπάρχουμε ανεξάρτητα και αντιεραρχικά, χωρίς χορηγούς, έξω από μαγαζιά, χωρίς να αποσκοπούμε με κανένα τρόπο σε προσωπικό οικονομικό κέρδος, ουτε εμείς αλλά ούτε και οι καλλιτέχνες που φιλοξενούνται στα live. Σε όλες τις εκδηλώσεις που διοργανώνονται η είσοδος είναι ελεύθερη, καθως δεν θελουμε να αποκλείσουμε κανέναν και καμία. Παρόλα αυτά θεωρούμε την ενίσχυση μέσω του κουτιού απαραίτητη για την κάλυψη των λειτουργικών εξόδων, τοσο της ομάδας όσο και των χώρων που ενίοτε μας φιλοξενούν (Στοα 60) καθώς και για την συνέχιση και αναβάθμιση του όλου εγχειρήματος.
-
-Έχουμε ανάγκη να διαμορφώσουμε εκείνες τις συνθήκες μέσα στις οποίες κάθε άτομο θα μπορέσει να απολαύσει την μουσική, να εκφραστεί όπως νιώθει και κάθε σώμα θα έχει ίση ευκαιρία να διεκδικήσει το χώρο ανάμεσα στα άλλα χωρίς να περιορίζεται και να περιορίζει. Θα θέλαμε οι συναντήσεις που διοργανώνουμε εμείς να αποτελούν ασφαλείς χώρους για όλα τα άτομα και έτσι ομοφοβικές, εξουσιαστικές, τρανσφοβικές, σεξιστικές, ρατσιστικές και άλλες συμπεριφορές έκφρασης μίσους που επιβάλλονται βίαια πάνω σε αυτονόητες ελευθερίες, δεν είναι ανεκτές.
-
-See you on the dancefloor`,
-    en: `The project consists of people that are interested in music, musicians and Djs with common desire to find space and time in order to listen/play/dance/(re) produce the music that we enjoy. We find ourselves somewhere in the ocean of electronic and experimental music and we would like to access the very depths of it.
-
-We want to create room to music that does not exist to places that we usually get entertained, music that is not being promoted by the main music industry and music that, from time to time, is a result of our improvisation and experimentation. We are targeting to the prominence and discovery of different kinds of consciousness, feelings, ways of joy and communication, ways of creation and expression that are being surrounded by the electronic and experimental music.
-
-Our target is the organization of electronic music events and the cooperation with other equivalent groups, teams and initiatives that exists in Heraklion which serves the same goals, modes of operation and existence.
-
-We exist independently and non-hierarchically, with no sponsors, outside of stores, bars, clubs, with no intention to gain in any way any personal financial profit, neither us nor the artists that are coming to perform. To all of our events there is a free entrance in order for nobody to be excluded. Nonetheless, we believe that the enhancement through the box is necessary to cover the functional expenses of the team and groups/teams/projects that we are cooperating (Stoa60) as well as for the continuation of the whole project.
-
-We feel the need to create these circumstances where each person will be able to enjoy the music, to express theirself as they feel and every human body will have equal opportunities to claim its own space between the space of the others without creating constraints and without being constrained. The meetings that we organise, we imagine them as meetings where the place is safe for each and every person, thus, homophobic, authoritative, transphobic, sexistic and other behaviors of racist nature are not going to be accepted/tolerated.
-
-See you on the dancefloor!`,
-};
+// Section texts (Georgiadis, Xenia, BA2037) live in i18n/translations.ts;
+// the Greek version is rendered here and swapped by the language toggle.
+const t = (key: string) => translations[key].el;
 ---
 
 <Layout title="Posters" footerInnerClass="md:pl-44" tileBgOnMobile={true} mobileBgWide={true}>
@@ -286,7 +240,7 @@ See you on the dancefloor!`,
             </div>
 
             <!-- Main content: poster grid -->
-            <div id="main-content" class="flex-1 md:pl-8 min-w-0 flex flex-col gap-2">
+            <div id="poster-content" class="flex-1 md:pl-8 min-w-0 flex flex-col gap-2">
 
                 <!-- Search results section -->
                 <div id="section-search" class="poster-section hidden">
@@ -299,7 +253,7 @@ See you on the dancefloor!`,
                     <div id={`section-${s.year}`} class="poster-section hidden">
                         <div class="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-6 w-full items-end">
                             {s.posters.map(p => (
-                                <div class="w-full cursor-pointer poster-thumb flex flex-col items-center" data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
+                                <button type="button" class="w-full cursor-pointer poster-thumb flex flex-col items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-base-900/60" data-full={p.full} data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
                                     {p.location !== "underground" && locationDisplayNames[p.location] && (
                                         <span class="font-bahnschrift text-sm text-base-900/40 mb-2 uppercase tracking-wider text-center order-first" data-i18n={locationDisplayNames[p.location].key}>{locationDisplayNames[p.location].el}</span>
                                     )}
@@ -308,8 +262,10 @@ See you on the dancefloor!`,
                                         alt={p.rawTitle}
                                         class="w-full h-auto object-contain poster-img"
                                         loading="lazy"
+                                        widths={thumbWidths(p.image)}
+                                        sizes={THUMB_SIZES}
                                     />
-                                </div>
+                                </button>
                             ))}
                         </div>
                     </div>
@@ -319,15 +275,17 @@ See you on the dancefloor!`,
                 <div id="section-venue-underground" class="poster-section hidden">
                     <div class="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-6 w-full items-end">
                         {undergroundPosters.map(p => (
-                            <div class="w-full cursor-pointer poster-thumb flex flex-col items-center" data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
+                            <button type="button" class="w-full cursor-pointer poster-thumb flex flex-col items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-base-900/60" data-full={p.full} data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
                                 <span class="font-bahnschrift text-sm text-base-900/40 mb-2 tracking-wider text-center">{formatDate(p.date)}</span>
                                 <Image
                                     src={p.image}
                                     alt={p.rawTitle}
                                     class="w-full h-auto object-contain poster-img"
                                     loading="lazy"
+                                    widths={thumbWidths(p.image)}
+                                    sizes={THUMB_SIZES}
                                 />
-                            </div>
+                            </button>
                         ))}
                     </div>
                 </div>
@@ -338,25 +296,27 @@ See you on the dancefloor!`,
                         {/* georgiadis and xenia descriptions hidden for now
                         {v.key === "georgiadis" && (
                             <>
-                                <p class="font-bahnschrift text-sm text-base-900/60 leading-relaxed w-full mb-2" data-i18n="georgiadis.intro">{georgiadisIntro.el}</p>
-                                <p class="font-bahnschrift text-sm text-base-900/40 leading-relaxed w-full whitespace-pre-line columns-1 md:columns-2 lg:columns-4 gap-6 mb-4" data-i18n="georgiadis.body">{georgiadisBody.el}</p>
+                                <p class="font-bahnschrift text-sm text-base-900/60 leading-relaxed w-full mb-2" data-i18n="georgiadis.intro">{t("georgiadis.intro")}</p>
+                                <p class="font-bahnschrift text-sm text-base-900/40 leading-relaxed w-full whitespace-pre-line columns-1 md:columns-2 lg:columns-4 gap-6 mb-4" data-i18n="georgiadis.body">{t("georgiadis.body")}</p>
                             </>
                         )}
                         {v.key === "xenia" && (
-                            <p class="font-bahnschrift text-sm text-base-900/60 leading-relaxed w-full whitespace-pre-line columns-1 md:columns-2 gap-6 mb-4" data-i18n="xenia.text">{xeniaText.el}</p>
+                            <p class="font-bahnschrift text-sm text-base-900/60 leading-relaxed w-full whitespace-pre-line columns-1 md:columns-2 gap-6 mb-4" data-i18n="xenia.text">{t("xenia.text")}</p>
                         )}
                         */}
                         <div class="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-6 w-full items-end">
                             {v.posters.map(p => (
-                                <div class="w-full cursor-pointer poster-thumb flex flex-col items-center" data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
+                                <button type="button" class="w-full cursor-pointer poster-thumb flex flex-col items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-base-900/60" data-full={p.full} data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
                                     <span class="font-bahnschrift text-sm text-base-900/40 mb-2 tracking-wider text-center order-first">{formatDate(p.date)}</span>
                                     <Image
                                         src={p.image}
                                         alt={p.rawTitle}
                                         class="w-full h-auto object-contain poster-img"
                                         loading="lazy"
+                                        widths={thumbWidths(p.image)}
+                                        sizes={THUMB_SIZES}
                                     />
-                                </div>
+                                </button>
                             ))}
                         </div>
                     </div>
@@ -367,7 +327,7 @@ See you on the dancefloor!`,
                     <div id="section-festivals" class="poster-section hidden">
                         <div class="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-6 w-full items-end">
                             {festivalPosters.map(p => (
-                                <div class="w-full cursor-pointer poster-thumb flex flex-col items-center" data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
+                                <button type="button" class="w-full cursor-pointer poster-thumb flex flex-col items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-base-900/60" data-full={p.full} data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
                                     <span class="font-bahnschrift text-sm text-base-900/40 mb-1 uppercase tracking-wider text-center order-first">{p.eventType}</span>
                                     <span class="font-bahnschrift text-sm text-base-900/40 mb-2 tracking-wider text-center order-first">{formatDate(p.date)}</span>
                                     <Image
@@ -375,8 +335,10 @@ See you on the dancefloor!`,
                                         alt={p.rawTitle}
                                         class="w-full h-auto object-contain poster-img"
                                         loading="lazy"
+                                        widths={thumbWidths(p.image)}
+                                        sizes={THUMB_SIZES}
                                     />
-                                </div>
+                                </button>
                             ))}
                         </div>
                     </div>
@@ -385,19 +347,21 @@ See you on the dancefloor!`,
                 <!-- BA2037 section -->
                 {ba2037Posters.length > 0 && (
                     <div id="section-ba2037" class="poster-section hidden flex flex-col gap-4">
-                        <p class="font-bahnschrift text-sm text-base-900/60 leading-relaxed w-full" data-i18n="ba2037.intro">{ba2037Intro.el}</p>
-                        <blockquote class="font-bahnschrift text-sm text-base-900/40 leading-relaxed w-full whitespace-pre-line columns-1 md:columns-2 lg:columns-4 gap-6 border-l-2 border-base-900/20 pl-4 italic" data-i18n="ba2037.quote">{ba2037Quote.el}</blockquote>
+                        <p class="font-bahnschrift text-sm text-base-900/60 leading-relaxed w-full" data-i18n="ba2037.intro">{t("ba2037.intro")}</p>
+                        <blockquote class="font-bahnschrift text-sm text-base-900/40 leading-relaxed w-full whitespace-pre-line columns-1 md:columns-2 lg:columns-4 gap-6 border-l-2 border-base-900/20 pl-4 italic" data-i18n="ba2037.quote">{t("ba2037.quote")}</blockquote>
                         <div class="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-6 w-full items-end">
                             {ba2037Posters.map(p => (
-                                <div class="w-full cursor-pointer poster-thumb flex flex-col items-center" data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
+                                <button type="button" class="w-full cursor-pointer poster-thumb flex flex-col items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-base-900/60" data-full={p.full} data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
                                     <span class="font-bahnschrift text-sm text-base-900/40 mb-2 tracking-wider text-center">{formatDate(p.date)}</span>
                                     <Image
                                         src={p.image}
                                         alt={p.rawTitle}
                                         class="w-full h-auto object-contain poster-img"
                                         loading="lazy"
+                                        widths={thumbWidths(p.image)}
+                                        sizes={THUMB_SIZES}
                                     />
-                                </div>
+                                </button>
                             ))}
                         </div>
                     </div>
@@ -408,15 +372,17 @@ See you on the dancefloor!`,
                     <div id="section-rastapank" class="poster-section hidden">
                         <div class="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-6 w-full items-end">
                             {rastapankPosters.map(p => (
-                                <div class="w-full cursor-pointer poster-thumb flex flex-col items-center" data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
+                                <button type="button" class="w-full cursor-pointer poster-thumb flex flex-col items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-base-900/60" data-full={p.full} data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
                                     <span class="font-bahnschrift text-sm text-base-900/40 mb-2 tracking-wider text-center">{formatDate(p.date)}</span>
                                     <Image
                                         src={p.image}
                                         alt={p.rawTitle}
                                         class="w-full h-auto object-contain poster-img"
                                         loading="lazy"
+                                        widths={thumbWidths(p.image)}
+                                        sizes={THUMB_SIZES}
                                     />
-                                </div>
+                                </button>
                             ))}
                         </div>
                     </div>
@@ -427,15 +393,17 @@ See you on the dancefloor!`,
                     <div id="section-bar" class="poster-section hidden">
                         <div class="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-6 w-full items-end">
                             {barPosters.map(p => (
-                                <div class="w-full cursor-pointer poster-thumb flex flex-col items-center" data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
+                                <button type="button" class="w-full cursor-pointer poster-thumb flex flex-col items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-base-900/60" data-full={p.full} data-bands={JSON.stringify(p.bands)} data-date={p.date} data-location={p.location}>
                                     <span class="font-bahnschrift text-sm text-base-900/40 mb-2 tracking-wider text-center">{formatDate(p.date)}</span>
                                     <Image
                                         src={p.image}
                                         alt={p.rawTitle}
                                         class="w-full h-auto object-contain poster-img"
                                         loading="lazy"
+                                        widths={thumbWidths(p.image)}
+                                        sizes={THUMB_SIZES}
                                     />
-                                </div>
+                                </button>
                             ))}
                         </div>
                     </div>
@@ -447,12 +415,12 @@ See you on the dancefloor!`,
     </Container>
 
     <!-- Lightbox Modal -->
-    <div id="lightbox" class="fixed inset-0 bg-black/90 z-50 items-center justify-center" style="display:none" role="dialog" aria-modal="true" aria-label="Poster gallery viewer">
-        <button id="close-lightbox" class="absolute top-4 right-4 text-white text-4xl font-grunge hover:opacity-70 z-10" aria-label="Close lightbox">&times;</button>
-        <button id="prev-lightbox" class="absolute left-4 top-1/2 -translate-y-1/2 text-white text-5xl font-grunge hover:opacity-70 z-10 select-none" aria-label="Previous poster">&#8249;</button>
-        <button id="next-lightbox" class="absolute right-4 top-1/2 -translate-y-1/2 text-white text-5xl font-grunge hover:opacity-70 z-10 select-none" aria-label="Next poster">&#8250;</button>
-        <img id="lightbox-img" src="" alt="Poster preview" class="max-h-[90vh] max-w-[85vw] object-contain" />
-    </div>
+    <dialog id="lightbox" class="lightbox" aria-label="Poster gallery viewer">
+        <button type="button" id="close-lightbox" class="absolute top-4 right-4 text-white text-4xl font-grunge hover:opacity-70 z-10" aria-label="Close lightbox">&times;</button>
+        <button type="button" id="prev-lightbox" class="absolute left-4 top-1/2 -translate-y-1/2 text-white text-5xl font-grunge hover:opacity-70 aria-disabled:opacity-20 z-10 select-none" aria-label="Previous poster">&#8249;</button>
+        <button type="button" id="next-lightbox" class="absolute right-4 top-1/2 -translate-y-1/2 text-white text-5xl font-grunge hover:opacity-70 aria-disabled:opacity-20 z-10 select-none" aria-label="Next poster">&#8250;</button>
+        <img id="lightbox-img" alt="" class="max-h-[90vh] max-w-[85vw] object-contain" />
+    </dialog>
 
     <script id="bands-data" type="application/json" set:html={JSON.stringify(allBands).replace(/</g, "\\u003c")}></script>
 
@@ -599,69 +567,59 @@ See you on the dancefloor!`,
         if (firstTab) activateTab(firstTab);
 
         // --- Lightbox ---
-        const lightbox    = document.getElementById("lightbox") as HTMLElement;
+        // Native <dialog>: Escape, focus trap and inert page come from showModal().
+        // Each thumb carries its fullscreen image in data-full.
+        const lightbox    = document.getElementById("lightbox") as HTMLDialogElement;
         const lightboxImg = document.getElementById("lightbox-img") as HTMLImageElement;
         const closeBtn    = document.getElementById("close-lightbox") as HTMLElement;
         const prevBtn     = document.getElementById("prev-lightbox") as HTMLElement;
         const nextBtn     = document.getElementById("next-lightbox") as HTMLElement;
 
-        let currentSrcs: string[] = [];
-        let currentIdx  = 0;
-
-        function getVisibleSrcs(): string[] {
-            return Array.from(
-                document.querySelectorAll<HTMLImageElement>(".poster-section:not(.hidden) .poster-thumb img")
-            ).map(img => img.currentSrc || img.getAttribute("src") || "");
-        }
-
+        interface Slide { src: string; alt: string; }
+        let slides: Slide[] = [];
+        let currentIdx = 0;
         let lastFocusedElement: HTMLElement | null = null;
 
-        function showLightbox(srcs: string[], idx: number) {
-            lastFocusedElement = document.activeElement as HTMLElement;
-            currentSrcs = srcs;
-            currentIdx  = idx;
-            lightboxImg.src = currentSrcs[currentIdx];
-            prevBtn.style.opacity = currentIdx > 0 ? "1" : "0.2";
-            nextBtn.style.opacity = currentIdx < currentSrcs.length - 1 ? "1" : "0.2";
-            lightbox.style.display = "flex";
+        function visibleSlides(): Slide[] {
+            return Array.from(
+                document.querySelectorAll<HTMLElement>(".poster-section:not(.hidden) .poster-thumb")
+            ).map(t => ({ src: t.dataset.full ?? "", alt: t.querySelector("img")?.alt ?? "" }));
+        }
+
+        function showSlide(idx: number) {
+            currentIdx = idx;
+            lightboxImg.src = slides[idx].src;
+            lightboxImg.alt = slides[idx].alt;
+            prevBtn.setAttribute("aria-disabled", String(idx === 0));
+            nextBtn.setAttribute("aria-disabled", String(idx === slides.length - 1));
+        }
+
+        function openLightbox(thumb: HTMLElement) {
+            lastFocusedElement = thumb;
+            slides = visibleSlides();
+            const idx = slides.findIndex(s => s.src === thumb.dataset.full);
+            showSlide(idx !== -1 ? idx : 0);
+            lightbox.showModal();
             closeBtn.focus();
         }
 
-        function hideLightbox() {
-            lightbox.style.display = "none";
-            lastFocusedElement?.focus();
-        }
+        const prev = () => { if (currentIdx > 0) showSlide(currentIdx - 1); };
+        const next = () => { if (currentIdx < slides.length - 1) showSlide(currentIdx + 1); };
 
         // Event delegation — works for both original thumbs and search-result clones
-        document.getElementById("main-content")!.addEventListener("click", (e) => {
+        document.getElementById("poster-content")!.addEventListener("click", (e) => {
             const thumb = (e.target as HTMLElement).closest<HTMLElement>(".poster-thumb");
-            if (!thumb) return;
-            const srcs = getVisibleSrcs();
-            const img  = thumb.querySelector("img");
-            if (!img) return;
-            const src = img.currentSrc || img.getAttribute("src") || "";
-            const idx = srcs.indexOf(src);
-            showLightbox(srcs, idx !== -1 ? idx : 0);
+            if (thumb) openLightbox(thumb);
         });
 
-        prevBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (currentIdx > 0) showLightbox(currentSrcs, currentIdx - 1);
-        });
-
-        nextBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (currentIdx < currentSrcs.length - 1) showLightbox(currentSrcs, currentIdx + 1);
-        });
-
-        closeBtn.addEventListener("click", hideLightbox);
-        lightbox.addEventListener("click", (e) => { if (e.target === lightbox) hideLightbox(); });
-
-        window.addEventListener("keydown", (e) => {
-            if (lightbox.style.display === "none" || !lightbox.style.display) return;
-            if (e.key === "Escape") hideLightbox();
-            if (e.key === "ArrowLeft"  && currentIdx > 0)                          showLightbox(currentSrcs, currentIdx - 1);
-            if (e.key === "ArrowRight" && currentIdx < currentSrcs.length - 1)     showLightbox(currentSrcs, currentIdx + 1);
+        prevBtn.addEventListener("click", prev);
+        nextBtn.addEventListener("click", next);
+        closeBtn.addEventListener("click", () => lightbox.close());
+        lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+        lightbox.addEventListener("close", () => lastFocusedElement?.focus());
+        lightbox.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft")  prev();
+            if (e.key === "ArrowRight") next();
         });
 
         // --- Band search & autocomplete ---
@@ -677,6 +635,21 @@ See you on the dancefloor!`,
         const searchEmpty     = document.getElementById("search-empty")     as HTMLElement;
 
         let acSelectedIdx = -1;
+
+        // Search key: case, Greek/Latin accents, final sigma, spaces and
+        // punctuation don't matter ("χαος" finds "χα.ος", "bombed" finds "Bombed Remains").
+        const norm = (s: string) =>
+            s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+             .replace(/ς/g, "σ").replace(/[^\p{L}\p{N}]+/gu, "");
+
+        // Bands whose name starts with the query first, then those containing it.
+        function findMatches(query: string): string[] {
+            const q = norm(query);
+            if (!q) return [];
+            const prefix = allBands.filter(b => norm(b).startsWith(q));
+            const middle = allBands.filter(b => !norm(b).startsWith(q) && norm(b).includes(q));
+            return [...prefix, ...middle];
+        }
 
         function setAcSelected(items: HTMLButtonElement[], idx: number) {
             items.forEach((btn, i) => {
@@ -715,19 +688,18 @@ See you on the dancefloor!`,
             tabs.forEach(b => b.classList.remove("tab-active"));
             sections.forEach(s => s.classList.add("hidden"));
 
-            // Populate search grid — deduplicate by image src, prefer thumbs with date label
+            // Populate search grid — deduplicate by poster, prefer thumbs with date label
             searchGrid.innerHTML = "";
             const candidates = new Map<string, { thumb: HTMLElement; hasDate: boolean }>();
+            const wanted = norm(bandName);
 
             document.querySelectorAll<HTMLElement>(".poster-thumb[data-bands]").forEach(thumb => {
-                const img = thumb.querySelector("img");
-                if (!img) return;
-                const src = img.getAttribute("src") || "";
+                const src = thumb.dataset.full ?? "";
                 if (!src) return;
 
                 let bands: string[] = [];
                 try { bands = JSON.parse(thumb.dataset.bands ?? "[]"); } catch {}
-                if (!bands.some(b => b.toLowerCase() === bandName.toLowerCase())) return;
+                if (!bands.some(b => norm(b) === wanted)) return;
 
                 // Prefer the clone that already carries a visible date/label span
                 const hasDate = !!thumb.querySelector("span");
@@ -809,10 +781,7 @@ See you on the dancefloor!`,
             const q = bandSearch.value.trim();
             searchClear.classList.toggle("hidden", q === "");
             if (!q) { hideAutocomplete(); return; }
-            const ql = q.toLowerCase();
-            const prefix = allBands.filter(b => b.toLowerCase().startsWith(ql));
-            const middle = allBands.filter(b => !b.toLowerCase().startsWith(ql) && b.toLowerCase().includes(ql));
-            const matches = [...prefix, ...middle];
+            const matches = findMatches(q);
             if (matches.length === 0) { hideAutocomplete(); return; }
             renderSuggestions(matches.slice(0, 10));
         });
@@ -824,7 +793,7 @@ See you on the dancefloor!`,
             if (e.key === "ArrowDown") {
                 e.preventDefault();
                 if (!open && bandSearch.value.trim()) {
-                    const matches = allBands.filter(b => b.toLowerCase().startsWith(bandSearch.value.trim().toLowerCase()));
+                    const matches = findMatches(bandSearch.value);
                     if (matches.length) renderSuggestions(matches.slice(0, 10));
                     return;
                 }
@@ -839,10 +808,12 @@ See you on the dancefloor!`,
                 if (open && acSelectedIdx >= 0 && items[acSelectedIdx]) {
                     activateSearch(items[acSelectedIdx].dataset.band!);
                 } else {
+                    // No suggestion highlighted: an exact name wins, otherwise
+                    // the best (first) match — so "bomb" + Enter finds Bombed Remains.
                     const q = bandSearch.value.trim();
                     if (q) {
-                        const exact = allBands.find(b => b.toLowerCase() === q.toLowerCase());
-                        activateSearch(exact ?? q);
+                        const exact = allBands.find(b => norm(b) === norm(q));
+                        activateSearch(exact ?? findMatches(q)[0] ?? q);
                     }
                 }
             } else if (e.key === "Escape") {
