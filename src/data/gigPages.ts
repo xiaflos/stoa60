@@ -5,8 +5,10 @@ import type { Event } from "./events.ts";
 
 const FIRST_DATE = "2026";   // gigs from 2026 on
 
+// A gig from 2026 on gets a page once it has a poster and some text to show:
+// band descriptions and/or the newsletter intro (mailIntro).
 export function hasGigPage(ev: Event): boolean {
-    return ev.date >= FIRST_DATE && !!ev.bandDescriptions && !!ev.poster;
+    return ev.date >= FIRST_DATE && !!ev.poster && (!!ev.bandDescriptions || !!ev.mailIntro);
 }
 
 // Slug = the poster's file name without extension (same as the newsletter file).

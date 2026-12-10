@@ -203,7 +203,8 @@ export const events: Event[] = [
       "Babibis": "https://www.youtube.com/channel/UCBRvKByzRPqt3ZdZo6T2x9g",
       "Πανθεμ": "https://events.musicofourdesire.com/artist/panthem",
       "Lyric Bomb": "https://www.youtube.com/@lyricbomb5963"
-    }
+    },
+    "mailIntro": "Raps & Beats vol. IV στη στοά60.<br>Σάββατο 12 Δεκεμβρίου, 21:30.<br>Είσοδος ελεύθερη · προτεινόμενη οικονομική ενίσχυση 2€."
   },
   {
     "date": "2026-12-09",

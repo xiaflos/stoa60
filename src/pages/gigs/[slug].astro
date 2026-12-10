@@ -2,8 +2,9 @@
 // One shareable page per gig, e.g. /gigs/2026-11-21_axeon-phoenixflight/
 // The slug is the poster's file name, the same one the newsletter uses.
 //
-// Only gigs from 2026 on that have band descriptions in the CSV and a poster
-// get a page. The newsletter intro (mailIntro) is shown when present.
+// Only gigs from 2026 on that have a poster and band descriptions and/or a
+// newsletter intro (mailIntro) in the CSV get a page (rule: data/gigPages.ts).
+// Each is shown when present.
 //
 // Each page carries Open Graph / Twitter tags so a pasted link shows the
 // poster, the line-up and the intro text as a preview.
@@ -66,9 +67,11 @@ const bands = lineup.map(name => {
 const pageTitle = `${lineup.join(" + ")} · ${weekdayEl} ${fullDate}`;
 // The newsletter intro may open with its own date line ("Σάββατο 21/11" + a
 // blank line). The page already shows the date above it, so drop a short,
-// stand-alone first line that contains a number. Sentences that mention the
-// date inline ("Σάββατο 14 Νοεμβρίου Hex και…") are left alone.
-const intro = (ev.mailIntro ?? "").replace(/^\s*[^<]{0,30}\d[^<]{0,10}(?:<br\s*\/?>\s*)+/i, "");
+// stand-alone first line that contains a day/month date ("21/11", "21.11").
+// Sentences that mention the date inline ("Σάββατο 14 Νοεμβρίου Hex και…")
+// and first lines with other numbers ("Raps & Beats vol. IV στη στοά60.")
+// are left alone.
+const intro = (ev.mailIntro ?? "").replace(/^\s*[^<]{0,30}\d{1,2}[/.]\d{1,2}[^<]{0,10}(?:<br\s*\/?>\s*)+/i, "");
 // Preview text: the intro, or (no intro) the band descriptions.
 const description = clip(plain(intro) || bands.map(b => `${b.name}: ${plain(b.desc)}`).join(" · "), 200);
 
