@@ -47,23 +47,6 @@ export const events: Event[] = [
     }
   },
   {
-    "date": "2027-02-06",
-    "bands": [
-      "Leatherhead",
-      "TBA"
-    ],
-    "rawTitle": "Leatherhead, TBA",
-    "eventType": "gig",
-    "location": "underground",
-    "organiser": [
-      "stoa60"
-    ],
-    "poster": "",
-    "bandLinks": {
-      "Leatherhead": "https://leatherheadgr.bandcamp.com/music"
-    }
-  },
-  {
     "date": "2027-01-31",
     "bands": [
       "Holocausts"
@@ -152,20 +135,25 @@ export const events: Event[] = [
   {
     "date": "2026-12-19",
     "bands": [
-      "Cha cha ra",
-      "George Klados",
-      "Olla Via"
+      "Ca Cha Ra",
+      "Klados",
+      "Olla/Via"
     ],
-    "rawTitle": "Cha cha ra, George Klados, Olla Via",
-    "eventType": "gig",
+    "rawTitle": "Ca Cha Ra, Klados, Olla/Via",
+    "eventType": "Live electronics",
     "location": "underground",
     "organiser": [
       "stoa60"
     ],
-    "poster": "",
+    "poster": "2026-2027/2026-12-19_cachara-klados-ollavia.jpg",
     "bandLinks": {
-      "Cha cha ra": "https://cachara.bandcamp.com/album/cycling-backwards-living-four-worlds",
-      "Olla Via": "https://ollavia.bandcamp.com/"
+      "Ca Cha Ra": "https://cachara.bandcamp.com/album/cycling-backwards-living-four-worlds",
+      "Olla/Via": "https://ollavia.bandcamp.com/"
+    },
+    "bandDescriptions": {
+      "Ca Cha Ra": "Πρώτη εμφάνιση στη στοά60 από τους Χανιώτες Ca Cha Ra, με μία γεύση από την ηλεκτρονική των 90's.",
+      "Klados": "Καθυστερημένο πάντρεμα με το ντόπιο μας παιδί που πέρα από λαούτο, γρατζουνάει και συνθεσάϊζερ στον ελεύθερο του χρόνο.",
+      "Olla/Via": "Μετά τη φοβερή εμφάνιση του '25 στο υπόγειο μας, olla/via once again, σκληρά και βρώμικα."
     }
   },
   {
@@ -189,10 +177,10 @@ export const events: Event[] = [
     "bands": [
       "Babibis",
       "Πανθεμ",
-      "Lyric Bomb",
+      "Glen Miller",
       "Dros"
     ],
-    "rawTitle": "Babibis, Πανθεμ, Lyric Bomb, Dros",
+    "rawTitle": "Babibis, Πανθεμ, Glen Miller, Dros",
     "eventType": "gig",
     "location": "underground",
     "organiser": [
@@ -201,8 +189,7 @@ export const events: Event[] = [
     "poster": "2026-2027/2026-12-12_babibis-panthem-dros-xaos.jpg",
     "bandLinks": {
       "Babibis": "https://www.youtube.com/channel/UCBRvKByzRPqt3ZdZo6T2x9g",
-      "Πανθεμ": "https://events.musicofourdesire.com/artist/panthem",
-      "Lyric Bomb": "https://www.youtube.com/@lyricbomb5963"
+      "Πανθεμ": "https://events.musicofourdesire.com/artist/panthem"
     },
     "mailIntro": "Raps & Beats vol. IV στη στοά60.<br>Σάββατο 12 Δεκεμβρίου, 21:30.<br>Είσοδος ελεύθερη · προτεινόμενη οικονομική ενίσχυση 2€."
   },

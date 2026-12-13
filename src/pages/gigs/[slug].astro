@@ -63,6 +63,10 @@ const bands = lineup.map(name => {
     };
 });
 
+// Event type from the CSV "Title" column ("Live electronics", "Soundsystem"…),
+// shown before the date; plain gigs show nothing.
+const eventLabel = ev.eventType && ev.eventType !== "gig" ? ev.eventType : undefined;
+
 // ── Link preview (Open Graph) ───────────────────────────────────────────
 const pageTitle = `${lineup.join(" + ")} · ${weekdayEl} ${fullDate}`;
 // The newsletter intro may open with its own date line ("Σάββατο 21/11" + a
@@ -135,6 +139,10 @@ const shareImage = {
 
                 <p class="font-bahnschrift font-bold uppercase tracking-widest text-14 text-base-900/60
                           flex flex-wrap justify-center min-[850px]:justify-start gap-x-3 pt-4 pb-3">
+                    {eventLabel && <>
+                        <span>{eventLabel}</span>
+                        <span class="text-base-900/40">·</span>
+                    </>}
                     <span>{weekdayEl}</span>
                     <span>{fullDate}</span>
                     <span class="text-base-900/40">·</span>
