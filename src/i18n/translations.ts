@@ -5,6 +5,8 @@ export const translations: Record<string, Record<Lang, string>> = {
   "nav.home":     { el: "Home", en: "Home" },
   "nav.posters":  { el: "Posters", en: "Posters" },
   "nav.about":    { el: "About", en: "About" },
+  "bands.title":  { el: "Bands", en: "Bands" },
+  "bands.empty":  { el: "Δεν βρέθηκε μπάντα.", en: "No bands found." },
 
   // ─── Hero (Home) ───
   "hero.title":       { el: "STOA60", en: "STOA60" },

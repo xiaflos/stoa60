@@ -12,6 +12,7 @@ import { Image } from "astro:assets";
 import { events } from "../../data/events.ts";
 import { postersByPath as posterMap, fullSizeSrc } from "../../data/posterImages.ts";
 import { translations } from "../../i18n/translations.ts";
+import { bandList } from "../../data/bandList.ts";
 
 // Thumbnails: a few small widths instead of the full-size poster.
 // sizes ≈ one grid column: 4 per row from lg, 3 from md, 2 on phones.
@@ -227,6 +228,16 @@ const t = (key: string) => translations[key].el;
                     )}
                 </div>
 
+                <!-- Bands: every band that has played (/bands opens here) -->
+                <div class="sidebar-divider border-t border-base-900/20 my-2" />
+                <div class="flex flex-row md:flex-col gap-2 md:gap-0.5 justify-center md:justify-start">
+                    <button
+                        class="category-tab font-bahnschrift font-bold uppercase text-base md:text-lg text-left px-2 py-1.5 text-base-900/60 border-l-2 border-transparent select-none"
+                        data-target="section-bands"
+                        data-i18n="bands.title"
+                    >Bands</button>
+                </div>
+
                 <!-- For Print: desktop only -->
                 <div class="sidebar-divider hidden md:block border-t border-base-900/20 my-2" />
                 <a
@@ -409,6 +420,22 @@ const t = (key: string) => translations[key].el;
                     </div>
                 )}
 
+                <!-- Bands section: names A→Ω flowing down the columns, linked where a link exists -->
+                <div id="section-bands" class="poster-section hidden">
+                    <ul id="band-list" class="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-6 w-full" aria-label="Bands">
+                        {bandList.map(b => (
+                            <li class="band-item break-inside-avoid py-0.5 font-bahnschrift font-bold text-sm md:text-base uppercase leading-snug" data-name={b.name}>
+                                {b.href ? (
+                                    <a href={b.href} target="_blank" rel="noopener noreferrer" class="text-base-900 hover:underline underline-offset-2">{b.name}</a>
+                                ) : (
+                                    <span class="text-base-900/45">{b.name}</span>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                    <p id="band-empty" class="hidden font-bahnschrift text-sm text-base-900/40 py-8 text-center" data-i18n="bands.empty">Δεν βρέθηκε μπάντα.</p>
+                </div>
+
             </div>
         </div>
 
@@ -555,7 +582,16 @@ const t = (key: string) => translations[key].el;
             btn.classList.add("tab-active");
             document.getElementById(btn.dataset.target!)?.classList.remove("hidden");
             syncCategoryTitle();
+            // Keep #bands in the address while the Bands tab is open, so a reload
+            // (or /bands, which redirects here) lands on it again.
+            const hash = btn.dataset.target === "section-bands" ? "#bands" : "";
+            if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
         }
+
+        // The Bands tab is open: the search box filters the band list instead of
+        // searching posters.
+        const inBandsTab = () =>
+            document.querySelector(".category-tab.tab-active")?.getAttribute("data-target") === "section-bands";
 
         document.querySelectorAll("#lang-toggle").forEach(btn => {
             btn.addEventListener("click", () => requestAnimationFrame(syncCategoryTitle));
@@ -563,7 +599,11 @@ const t = (key: string) => translations[key].el;
 
         tabs.forEach(btn => btn.addEventListener("click", () => activateTab(btn)));
 
-        const firstTab = document.querySelector<HTMLButtonElement>(".category-tab");
+        // Open on the tab named in the address (#bands → Bands), else the first one.
+        const hashTab = location.hash.length > 1
+            ? document.querySelector<HTMLButtonElement>(`.category-tab[data-target="section-${CSS.escape(location.hash.slice(1))}"]`)
+            : null;
+        const firstTab = hashTab ?? document.querySelector<HTMLButtonElement>(".category-tab");
         if (firstTab) activateTab(firstTab);
 
         // --- Lightbox ---
@@ -766,10 +806,27 @@ const t = (key: string) => translations[key].el;
             hideAutocomplete();
         }
 
+        // --- Bands tab: the search box narrows the band list as you type ---
+        const bandItems = Array.from(document.querySelectorAll<HTMLElement>(".band-item"));
+        const bandKeys  = bandItems.map(li => norm(li.dataset.name ?? ""));
+        const bandEmpty = document.getElementById("band-empty") as HTMLElement;
+
+        function filterBandList(query: string) {
+            const q = norm(query);
+            let shown = 0;
+            bandItems.forEach((li, i) => {
+                const hit = !q || bandKeys[i].includes(q);
+                li.hidden = !hit;
+                if (hit) shown++;
+            });
+            bandEmpty.classList.toggle("hidden", shown > 0);
+        }
+
         function clearSearch() {
             bandSearch.value = "";
             searchClear.classList.add("hidden");
             hideAutocomplete();
+            if (inBandsTab()) { filterBandList(""); return; }
             searchSection.classList.add("hidden");
             searchGrid.innerHTML = "";
             // Re-activate first tab
@@ -780,6 +837,7 @@ const t = (key: string) => translations[key].el;
         bandSearch.addEventListener("input", () => {
             const q = bandSearch.value.trim();
             searchClear.classList.toggle("hidden", q === "");
+            if (inBandsTab()) { filterBandList(q); return; }
             if (!q) { hideAutocomplete(); return; }
             const matches = findMatches(q);
             if (matches.length === 0) { hideAutocomplete(); return; }
@@ -787,6 +845,11 @@ const t = (key: string) => translations[key].el;
         });
 
         bandSearch.addEventListener("keydown", (e) => {
+            if (inBandsTab()) {
+                if (e.key === "Escape") clearSearch();
+                if (e.key === "Enter") e.preventDefault();
+                return;
+            }
             const items = Array.from(autocomplete.querySelectorAll<HTMLButtonElement>(".search-suggestion"));
             const open  = !autocomplete.classList.contains("hidden");
 
@@ -836,6 +899,7 @@ const t = (key: string) => translations[key].el;
             bandSearch.value = "";
             searchClear.classList.add("hidden");
             hideAutocomplete();
+            filterBandList("");
         }));
     </script>
 </Layout>

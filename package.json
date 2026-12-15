@@ -13,7 +13,9 @@
     "mail": "node scripts/build-mail.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "build:events": "node scripts/build-events.mjs"
+    "build:events": "node scripts/build-events.mjs",
+    "links:find": "node scripts/find-band-links.mjs",
+    "links:merge": "node scripts/merge-band-links.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",

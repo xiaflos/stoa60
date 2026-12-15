@@ -26,7 +26,37 @@ npm run gen          # regenerate src/data/events.ts + reports from events.csv
 npm run validate     # validate events.csv (rows, dates, poster files exist)
 npm run mail         # build a newsletter HTML from the CSV
 npm run build:events # rebuild events.csv from the Excel workbook (exceljs)
+npm run links:find   # look up music links for every band → tools/band-links/band-links.xlsx
+npm run links:merge  # dry run: approved links → events.csv `links`; add `-- --write` to save
 ```
+
+## Band links
+`links:find` reads every band in `events.csv` (screenings/theatre rows and the
+event names listed under `skip` in `tools/band-links/aliases.json` are left out;
+spelling variants are grouped, with typos mapped under `aliases`). It tries, in
+order: links already in the CSV, hyperlinks in `tools/bands_db/bands_db.xlsx`,
+a probe of `name.bandcamp.com` (Bandcamp's search page blocks scripts, so it is
+not used), then the MusicBrainz API. The best link is picked by confidence, then
+tier: bandcamp > own site > soundcloud > youtube > other music > social.
+"high" means an exact name plus a Greek location, or a link from our own data.
+Nothing reaches `events.csv` until a row is marked `y` in the workbook's
+`approve` column and `links:merge -- --write` runs; the merge checks the result
+with `validateRows` before it writes. Re-running `links:find` keeps approved rows
+and only looks up new bands (`--refresh` redoes all, `--redo check,none` redoes rows
+by status, `--only "A,B"` targets some). MusicBrainz answers 503 "busy" under
+load; a band whose lookup failed that way gets status `retry` (`--redo retry`).
+A stated MusicBrainz country beats the area name, so a US band from Athens,
+Georgia is not taken for Greek. MusicBrainz throttles after a few hundred
+requests (steady 503s): use `--no-musicbrainz` then; earlier MusicBrainz and
+web-search candidates in a row are carried over, not dropped.
+`links:find` refuses to run while the workbook is open in LibreOffice/Excel
+(lock file `.~lock.band-links.xlsx#` or `~$band-links.xlsx`), and re-reads
+approved rows from disk before each save, so approvals are never overwritten.
+A row marked `n`, or whose url was cleared by hand, counts as rejected: re-runs
+leave it alone and the merge skips it. Skip patterns ignore accents (`ΠΑΡΤΥ`
+matches "Πρώτο Πάρτυ").
+`tools/band-links/web-findings.tsv` holds manual web-search results
+(band, url, confidence, note) for bands the script could not place.
 
 ## Project Structure
 ```

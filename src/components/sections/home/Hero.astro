@@ -101,6 +101,14 @@ for (const entry of allEntries) {
     }
     group.entries.push(entry);
 }
+
+// Pinned year column beside the calendar: every year from the first event
+// to the last.
+const firstYear = entriesByMonth[0]?.year;
+const lastYear  = entriesByMonth[entriesByMonth.length - 1]?.year;
+const timelineYears: number[] = firstYear && lastYear
+    ? Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i)
+    : [];
 ---
 
 <Container variant={"xl"} class="grid grid-cols-1 min-[850px]:grid-cols-[minmax(0,38rem)_minmax(0,40rem)] min-[850px]:justify-center py-2 !gap-0 min-[850px]:!gap-x-20 min-[850px]:!gap-y-0 min-[850px]:min-h-[calc(100vh-5rem)] min-[850px]:[grid-template-rows:auto_1fr]">
@@ -164,11 +172,12 @@ for (const entry of allEntries) {
 
     <!-- 3. Calendar (mobile: below poster / desktop: right col bottom) -->
     <div class="relative min-[850px]:col-start-2 min-[850px]:row-start-2 min-[850px]:self-start mt-6 min-[850px]:mt-0 min-h-0 w-full min-w-0 flex justify-center min-[850px]:justify-start">
-      <div id="gig-calendar" data-fade="none" class="overflow-y-auto overflow-x-hidden min-h-0 max-h-[45vh] w-full flex flex-col items-center min-[850px]:items-start min-w-0" role="region" aria-label="Gig calendar">
-        {entriesByMonth.map(({ key, label, year, entries }) => (
-            <div class="mb-4 w-full max-w-xs min-[850px]:max-w-none">
-                <!-- Month + year label -->
-                <div class="border-b border-base-900/30 mb-1 pb-0.5">
+      <div id="gig-calendar" data-fade="none" class="relative overflow-y-auto overflow-x-hidden min-h-0 max-h-[45vh] w-full pr-12 flex flex-col items-center min-[850px]:items-start min-w-0" role="region" aria-label="Gig calendar">
+        {entriesByMonth.map(({ label, year, entries }) => (
+            <div class="cal-month mb-4 w-full max-w-xs min-[850px]:max-w-none" data-year={year}>
+                <!-- Month + year label (no underline: a hovered first row's
+                     glow would land on it) -->
+                <div class="mb-1 pb-0.5">
                     <span class="font-bahnschrift font-bold text-sm text-base-900/40 uppercase tracking-widest">{label} {year}</span>
                 </div>
                 <!-- Calendar rows -->
@@ -212,7 +221,8 @@ for (const entry of allEntries) {
                             {entry.pageHref && (
                                 <a href={entry.pageHref} class="cal-row-link" aria-label={`${entry.bands.join(", ")} — ${entry.date}`}></a>
                             )}
-                            {entry.eventType && entry.eventType !== "Soundsystem" && (
+                            {/* No type label for Soundsystem (it gets an icon) or Live electronics */}
+                            {entry.eventType && entry.eventType !== "Soundsystem" && entry.eventType !== "Live electronics" && (
                                 <span class="font-bahnschrift text-xs font-normal text-base-900/35 tracking-widest uppercase pl-11 mb-0.5 flex items-center gap-1.5">
                                     {entry.eventType}
                                 </span>
@@ -269,8 +279,19 @@ for (const entry of allEntries) {
             </div>
         ))}
       </div>
-      <span id="cal-arrow-up"   class="cal-arrow pointer-events-none absolute top-0.5 right-0.5 text-base-900 text-[10px] leading-none select-none" aria-hidden="true">&#9650;</span>
-      <span id="cal-arrow-down" class="cal-arrow pointer-events-none absolute bottom-0.5 right-0.5 text-base-900 text-[10px] leading-none select-none" aria-hidden="true">&#9660;</span>
+      <!-- Year scrollbar (the native one is hidden). It sits outside the
+           scroll box, so the scroll fades don't touch it, over the box's
+           right padding. Its band is the thumb and follows the row at the
+           calendar's middle. aria-hidden: pointer-only; the list itself
+           still scrolls by keyboard, and each month heading has its year. -->
+      <div id="cal-years" class="cal-years" style={`--n: ${timelineYears.length}`} aria-hidden="true">
+        <span class="cal-years-band"></span>
+        {timelineYears.map((y) => (
+            <span class="cal-years-cell" data-year={y}><span class="cal-years-label">{`’${String(y).slice(2)}`}</span></span>
+        ))}
+      </div>
+      <span id="cal-arrow-up"   class="cal-arrow pointer-events-none absolute top-0.5 right-0 w-9 text-center text-base-900 text-[10px] leading-none select-none" aria-hidden="true">&#9650;</span>
+      <span id="cal-arrow-down" class="cal-arrow pointer-events-none absolute bottom-0.5 right-0 w-9 text-center text-base-900 text-[10px] leading-none select-none" aria-hidden="true">&#9660;</span>
     </div>
 
 
@@ -381,6 +402,79 @@ for (const entry of allEntries) {
         }
     }
 
+    /* Year scrollbar: replaces the native one (hidden below). --n equal
+       cells on a faint track, laid over the calendar's right padding
+       (pr-12, which keeps rows and their borders clear of it), between the
+       up/down arrows. The band is the thumb: one cell tall, moved by the
+       script through --pos (in cells from the top). Drag it to scroll;
+       press a year to jump to its first month. touch-action: none keeps a
+       drag on it from scrolling the page. */
+    .cal-years {
+        position: absolute;
+        top: 0.875rem;
+        bottom: 0.875rem;
+        right: 0;
+        width: 2.25rem;
+        display: flex;
+        flex-direction: column;
+        border-radius: 3px;
+        background: color-mix(in oklch, var(--color-base-900) 5%, transparent);
+        touch-action: none;
+        user-select: none;
+        cursor: url('/horns.png?v=3') 5 2, pointer; /* site-wide devil horns, also over the band and while dragging */
+    }
+    .cal-years-cell {
+        position: relative;
+        z-index: 1;
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+    .cal-years-label {
+        font-family: var(--font-bahnschrift);
+        font-weight: 700;
+        font-size: 11px;
+        line-height: 1;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        color: color-mix(in oklch, var(--color-base-900) 40%, transparent);
+        transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+    .cal-years-cell.is-current .cal-years-label {
+        color: var(--color-base-900);
+        text-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+    }
+    .cal-years-band {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: calc(100% / var(--n));
+        border-radius: 3px;
+        background: color-mix(in oklch, var(--color-base-900) 14%, transparent);
+        box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.08);
+        transform: translateY(calc(var(--pos, 0) * 100%));
+        transition: transform 90ms linear, background-color 0.2s ease;
+        cursor: inherit;
+    }
+    .cal-years.is-band-hover .cal-years-band {
+        background: color-mix(in oklch, var(--color-base-900) 22%, transparent);
+    }
+    .cal-years.is-dragging,
+    .cal-years.is-dragging .cal-years-band {
+        cursor: url('/horns.png?v=3') 5 2, grabbing;
+    }
+    .cal-years.is-dragging .cal-years-band {
+        background: color-mix(in oklch, var(--color-base-900) 26%, transparent);
+        transition: background-color 0.2s ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .cal-years-band, .cal-years-label { transition: none; }
+    }
+
     /* Calendar scroll-affordance: fade masks driven by data-fade state */
     #gig-calendar[data-fade="none"]   { -webkit-mask-image: none; mask-image: none; }
     #gig-calendar[data-fade="top"]    {
@@ -403,25 +497,10 @@ for (const entry of allEntries) {
     }
     .cal-arrow.is-visible { opacity: 0.95; }
 
-    /* Themed scrollbar: sits between the up/down arrows on the right edge */
-    #gig-calendar {
-        scrollbar-width: auto;
-        scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
-        scrollbar-gutter: stable;
-    }
-    #gig-calendar::-webkit-scrollbar { width: 10px; }
-    #gig-calendar::-webkit-scrollbar-track { background: transparent; }
-    #gig-calendar::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.5);
-        border-radius: 5px;
-        background-clip: padding-box;
-        border: 2px solid transparent;
-    }
-    #gig-calendar::-webkit-scrollbar-thumb:hover {
-        background: rgba(255, 255, 255, 0.75);
-        background-clip: padding-box;
-        border: 2px solid transparent;
-    }
+    /* Native scrollbar hidden: the year column is the scrollbar. Wheel,
+       touch and keyboard scrolling are unaffected. */
+    #gig-calendar { scrollbar-width: none; }
+    #gig-calendar::-webkit-scrollbar { display: none; }
 </style>
 
 <script>
@@ -449,6 +528,8 @@ for (const entry of allEntries) {
         for (const evt of ["wheel", "touchstart", "mousedown", "keydown"]) {
             calendar.addEventListener(evt, cancel, { once: true, passive: true });
         }
+        // The year scrollbar sits outside the calendar; using it also cancels.
+        document.getElementById("cal-years")?.addEventListener("pointerdown", cancel, { once: true });
 
         const roll = () => {
             if (cancelled) return;
@@ -516,6 +597,124 @@ for (const entry of allEntries) {
     updateCalendarIndicators();
     calendar?.addEventListener("scroll", updateCalendarIndicators, { passive: true });
     window.addEventListener("resize", updateCalendarIndicators);
+
+    // Year scrollbar. Scroll → band: the month group under the calendar's
+    // middle line sets the current year, and the band sits at
+    // index + fraction − 0.5 cells, where fraction is how far the middle line
+    // is through that year's rows, so it glides across cell boundaries. (With
+    // reduced motion the fraction is pinned to 0.5: the band snaps.)
+    // Band → scroll is the inverse: dragging puts the band's centre in a year
+    // cell at some fraction, and the list scrolls so its middle line sits that
+    // far through the year's rows. Every year gets equal space, whatever its
+    // number of gigs. Pressing outside the band jumps to that year's first month.
+    const yearsCol = document.getElementById("cal-years");
+    if (calendar && yearsCol) {
+        const yearCells = Array.from(yearsCol.querySelectorAll<HTMLElement>(".cal-years-cell"));
+        const groups    = Array.from(calendar.querySelectorAll<HTMLElement>(".cal-month"));
+        const years     = yearCells.map(c => Number(c.dataset.year));
+        const n         = years.length;
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+        let queued = false;
+        let dragging = false;
+        let grabOffset = 0; // pointer's distance from the band's top, in cells
+
+        const setPos = (pos: number) => yearsCol.style.setProperty("--pos", String(clamp(pos, 0, n - 1)));
+        const markCurrent = (yi: number) => yearCells.forEach((c, i) => c.classList.toggle("is-current", i === yi));
+
+        // Rows of one year: the span from its first month group to its last.
+        // Groups' offsetTop is relative to #gig-calendar (position: relative).
+        function yearSpan(year: number) {
+            const own = groups.filter(g => Number(g.dataset.year) === year);
+            if (own.length === 0) return null;
+            const last = own[own.length - 1];
+            return { first: own[0], top: own[0].offsetTop, height: last.offsetTop + last.offsetHeight - own[0].offsetTop };
+        }
+
+        function updateYears() {
+            queued = false;
+            if (!calendar || groups.length === 0) return;
+            const mid = calendar.scrollTop + calendar.clientHeight / 2;
+            let gi = groups.findIndex(g => g.offsetTop + g.offsetHeight > mid);
+            if (gi === -1) gi = groups.length - 1;
+            const year = Number(groups[gi].dataset.year);
+            const yi = years.indexOf(year);
+            markCurrent(yi);
+            if (dragging) return; // the pointer places the band while dragging
+            const span = yearSpan(year);
+            const fraction = !span || reduceMotion.matches || span.height <= 0
+                ? 0.5 : clamp((mid - span.top) / span.height, 0, 1);
+            setPos(yi + fraction - 0.5);
+        }
+
+        const queueYears = () => {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(updateYears);
+        };
+
+        // Pointer position in cells from the column's top.
+        function cellsAt(clientY: number) {
+            const r = yearsCol!.getBoundingClientRect();
+            return (clientY - r.top) / (r.height / n);
+        }
+        const bandPos = () => Number(yearsCol.style.getPropertyValue("--pos")) || 0;
+        const onBand = (cells: number) => cells >= bandPos() && cells <= bandPos() + 1;
+
+        // Band top at `pos` cells → scroll so the middle line sits as far
+        // through the year under the band's centre.
+        function scrollToBand(pos: number) {
+            if (!calendar) return;
+            const centre = clamp(pos, 0, n - 1) + 0.5;
+            const yi = clamp(Math.floor(centre), 0, n - 1);
+            const span = yearSpan(years[yi]);
+            if (!span) return;
+            const fraction = clamp(centre - yi, 0, 1);
+            calendar.scrollTop = span.top + fraction * span.height - calendar.clientHeight / 2;
+        }
+
+        yearsCol.addEventListener("pointerdown", (e) => {
+            if (e.button !== 0) return;
+            e.preventDefault();
+            const cells = cellsAt(e.clientY);
+            if (onBand(cells)) {
+                dragging = true;
+                grabOffset = cells - bandPos();
+                yearsCol.setPointerCapture(e.pointerId);
+                yearsCol.classList.add("is-dragging");
+                return;
+            }
+            const span = yearSpan(years[clamp(Math.floor(cells), 0, n - 1)]);
+            if (span) {
+                calendar.scrollTo({ top: span.top, behavior: reduceMotion.matches ? "auto" : "smooth" });
+            }
+        });
+        yearsCol.addEventListener("pointermove", (e) => {
+            const cells = cellsAt(e.clientY);
+            if (!dragging) {
+                yearsCol.classList.toggle("is-band-hover", onBand(cells));
+                return;
+            }
+            const pos = clamp(cells - grabOffset, 0, n - 1);
+            setPos(pos);
+            scrollToBand(pos);
+        });
+        const endDrag = () => {
+            if (!dragging) return;
+            dragging = false;
+            yearsCol.classList.remove("is-dragging");
+            queueYears(); // settle the band where the scroll actually landed
+        };
+        yearsCol.addEventListener("pointerup", endDrag);
+        yearsCol.addEventListener("pointercancel", endDrag);
+        yearsCol.addEventListener("pointerleave", () => yearsCol.classList.remove("is-band-hover"));
+
+        calendar.addEventListener("scroll", queueYears, { passive: true });
+        window.addEventListener("resize", queueYears);
+        document.fonts.addEventListener("loadingdone", queueYears);
+        reduceMotion.addEventListener("change", queueYears);
+        updateYears();
+    }
 
     // Fullscreen poster: a native <dialog> (Escape, focus trap and inert page
     // come from showModal()). Buttons carry the fullscreen image in data-full /

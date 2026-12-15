@@ -11,10 +11,16 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
+  // The band list is a tab of the posters page; /bands opens it.
+  redirects: {
+    '/bands': '/posters/#bands'
+  },
+
   integrations: [
     // /admin-helper is an internal CSV-row generator — it carries a `noindex`
     // meta tag, so keep it out of the sitemap rather than advertising it.
-    sitemap({ filter: (page) => !page.includes('/admin-helper') })
+    // /bands is only a redirect to the posters page.
+    sitemap({ filter: (page) => !page.includes('/admin-helper') && !page.includes('/bands') })
   ],
   site: "https://stoa60.net"
 });

@@ -1,0 +1,29 @@
+{
+  "_note": "Used by scripts/find-band-links.mjs and merge-band-links.mjs. 'aliases' maps a spelling found in events.csv to the spelling it is the same band as (typos, variants). 'skip' holds regexes (case-insensitive) for band cells that are events, not bands; they are left out of the lookup entirely.",
+  "aliases": {
+    "DEATH GRIVE": "DEATH DRIVE",
+    "MELOW THE BOTTOM": "BELOW THE BOTTOM",
+    "HELHOLTZ": "Hellholtz",
+    "WHAM JA": "WHAM JAH",
+    "OLA VIA": "Olla/Via"
+  },
+  "skip": [
+    "^TBA$",
+    "\\bPARTY\\b",
+    "ΠΑΡΤΥ",
+    "\\bBAR\\b",
+    "ΜΠΑΡ",
+    "ΧΡΟΝΙΑ",
+    "\\bVOL\\.?\\s*\\d",
+    "\\bPT\\.",
+    "TRIBUTE TO",
+    "DJ SET",
+    "STOA SUBATOMIC",
+    "ANNIVERSARY",
+    "DARKNESS BEFORE CHRISTMAS",
+    "BROKEN ELECTRONIX NIGHT",
+    "NIGHT OF THE DEMON",
+    "ENETIKA TEIXI SOIRE",
+    "MANDOLA AND LUTE IMPROV"
+  ]
+}

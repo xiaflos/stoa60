@@ -86,34 +86,36 @@ export const events: Event[] = [
     "date": "2027-01-16",
     "bands": [
       "Tiffany",
-      "TBA"
+      "Thymics"
     ],
-    "rawTitle": "Tiffany, TBA",
+    "rawTitle": "Tiffany, Thymics",
     "eventType": "gig",
     "location": "underground",
     "organiser": [
       "stoa60"
     ],
-    "poster": "",
+    "poster": "2026-2027/2027-01-16_tiffany-thymics.jpg",
     "bandLinks": {
-      "Tiffany": "https://tiffanyexists.bandcamp.com/"
+      "Tiffany": "https://tiffanyexists.bandcamp.com/",
+      "Thymics": "https://thymics.bandcamp.com/album/nothing"
     }
   },
   {
     "date": "2027-01-09",
     "bands": [
       "Fatface",
-      "TBA"
+      "Ποντίκια"
     ],
-    "rawTitle": "Fatface, TBA",
+    "rawTitle": "Fatface, Ποντίκια",
     "eventType": "gig",
     "location": "underground",
     "organiser": [
       "stoa60"
     ],
-    "poster": "",
+    "poster": "2026-2027/2027-01-09_fatface-pontikia.jpg",
     "bandLinks": {
-      "Fatface": "https://fatfacehc.bandcamp.com/album/heavy-puncher"
+      "Fatface": "https://fatfacehc.bandcamp.com/album/heavy-puncher",
+      "Ποντίκια": "https://www.1431am.org/artist/pontikia/"
     }
   },
   {
@@ -178,9 +180,11 @@ export const events: Event[] = [
       "Babibis",
       "Πανθεμ",
       "Glen Miller",
-      "Dros"
+      "Dros",
+      "Fasol",
+      "Afantos"
     ],
-    "rawTitle": "Babibis, Πανθεμ, Glen Miller, Dros",
+    "rawTitle": "Babibis, Πανθεμ, Glen Miller, Dros, Fasol, Afantos",
     "eventType": "gig",
     "location": "underground",
     "organiser": [
@@ -189,7 +193,8 @@ export const events: Event[] = [
     "poster": "2026-2027/2026-12-12_babibis-panthem-dros-xaos.jpg",
     "bandLinks": {
       "Babibis": "https://www.youtube.com/channel/UCBRvKByzRPqt3ZdZo6T2x9g",
-      "Πανθεμ": "https://events.musicofourdesire.com/artist/panthem"
+      "Πανθεμ": "https://events.musicofourdesire.com/artist/panthem",
+      "Glen Miller": "https://youtube.com/@glennmillerr"
     },
     "mailIntro": "Raps & Beats vol. IV στη στοά60.<br>Σάββατο 12 Δεκεμβρίου, 21:30.<br>Είσοδος ελεύθερη · προτεινόμενη οικονομική ενίσχυση 2€."
   },
@@ -264,7 +269,8 @@ export const events: Event[] = [
     "poster": "2026-2027/2026-11-29_grimmachine-thorivos-runigraph.jpg",
     "bandLinks": {
       "Grim Machine": "https://grimmachine.bandcamp.com",
-      "Runi Graph": "https://runigraph.bandcamp.com"
+      "Runi Graph": "https://runigraph.bandcamp.com",
+      "Sirap": "https://sirap.bandcamp.com/"
     },
     "mailIntro": "Κυριακή 29 Νοεμβρίου, 20:30. Χαλαρή θορυβώδης Κυριακή με 3 noise / ritual / experimental live acts.",
     "bandDescriptions": {
@@ -329,7 +335,8 @@ export const events: Event[] = [
     ],
     "poster": "2026-2027/2026-11-21_axeon-phoenixflight.jpg",
     "bandLinks": {
-      "AXEON": "https://axeonmetal.bandcamp.com/"
+      "AXEON": "https://axeonmetal.bandcamp.com/",
+      "Phoenix Flight": "https://www.facebook.com/phoenixflight22/about_places"
     },
     "mailIntro": "Σάββατο 21/11<br><br>Όπως ωραία τέθηκε σε προηγούμενο λάϊβ.<br>Το Heavy metal είναι γεμάτο ήρωες, μάχες, αίμα και δόξα.<br>Στην πραγματικότητα δεν υπάρχει τίποτα ηρωικό στο πόλεμο.",
     "bandDescriptions": {
@@ -609,7 +616,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2026-04-25_junkheart_pontikia.jpg"
+    "poster": "2025-2026/2026-04-25_junkheart_pontikia.jpg",
+    "bandLinks": {
+      "JUNKHEART": "https://junkheart.bandcamp.com/"
+    }
   },
   {
     "date": "2026-04-22",
@@ -639,7 +649,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2026-04-18_axeon_veil2.jpg"
+    "poster": "2025-2026/2026-04-18_axeon_veil2.jpg",
+    "bandLinks": {
+      "VEIL OMEGA": "https://veilomega.bandcamp.com/"
+    }
   },
   {
     "date": "2026-04-15",
@@ -685,7 +698,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2026-04-01_shortdays.jpg"
+    "poster": "2025-2026/2026-04-01_shortdays.jpg",
+    "bandLinks": {
+      "ΕΝΤΕΡΟΝ ΗΜΙΣΥ": "https://www.facebook.com/enteronhmisu"
+    }
   },
   {
     "date": "2026-03-27",
@@ -728,7 +744,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2026-03-21_aetherian.jpg"
+    "poster": "2025-2026/2026-03-21_aetherian.jpg",
+    "bandLinks": {
+      "AETHERIAN": "https://aetherianband.bandcamp.com/",
+      "FLAMECORE": "https://flamecoreband.com/"
+    }
   },
   {
     "date": "2026-03-18",
@@ -758,7 +778,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2026-03-14_youth.jpg"
+    "poster": "2025-2026/2026-03-14_youth.jpg",
+    "bandLinks": {
+      "BLOODTRACE": "https://bloodtrace.bandcamp.com/",
+      "YOUTHCRUSHER": "https://bodyblows.bandcamp.com/album/youth-crusher"
+    }
   },
   {
     "date": "2026-03-11",
@@ -788,7 +812,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2026-03-07_invalta.jpg"
+    "poster": "2025-2026/2026-03-07_invalta.jpg",
+    "bandLinks": {
+      "INVALTA": "https://invalta.bandcamp.com/"
+    }
   },
   {
     "date": "2026-03-04",
@@ -818,7 +845,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2026-02-28_kratsHand.jpg"
+    "poster": "2025-2026/2026-02-28_kratsHand.jpg",
+    "bandLinks": {
+      "KRATS": "https://krats.bandcamp.com/",
+      "HAND & LEG": "https://handandleggreece.bandcamp.com/"
+    }
   },
   {
     "date": "2026-02-25",
@@ -865,7 +896,12 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2026-02-14_omega.jpg"
+    "poster": "2025-2026/2026-02-14_omega.jpg",
+    "bandLinks": {
+      "OMEGA MONOLITH": "https://omegamonolith.bandcamp.com/",
+      "CALF": "https://calfgreece.bandcamp.com/",
+      "LIVING UNDER DRONES": "https://livingunderdrones.bandcamp.com/"
+    }
   },
   {
     "date": "2026-02-11",
@@ -895,7 +931,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2026-02-07_otompritsi.jpg"
+    "poster": "2025-2026/2026-02-07_otompritsi.jpg",
+    "bandLinks": {
+      "OTOΜΠΡΙΤΣΙ ΜΟΤΟΡΙ": "https://otompritsisuperdeluxe.bandcamp.com/"
+    }
   },
   {
     "date": "2026-02-04",
@@ -929,7 +968,12 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2026-01-31_stolen.jpg"
+    "poster": "2025-2026/2026-01-31_stolen.jpg",
+    "bandLinks": {
+      "STOLEN MIC": "https://stolenmic.bandcamp.com/",
+      "ΣΗΜΑΔΙ": "https://www.youtube.com/@smad4997",
+      "ΔΡΑΜΑ ΚΩΜΙΚΟΥ": "https://dramakomikou.bandcamp.com/"
+    }
   },
   {
     "date": "2026-01-28",
@@ -989,7 +1033,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2026-01-17_klammers.jpg"
+    "poster": "2025-2026/2026-01-17_klammers.jpg",
+    "bandLinks": {
+      "THE KLAMMERS": "https://www.youtube.com/watch?v=Nm81MpyX4Ns",
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2026-01-14",
@@ -1019,7 +1067,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2026-01-10_dotonearth.jpg"
+    "poster": "2025-2026/2026-01-10_dotonearth.jpg",
+    "bandLinks": {
+      "DOT ON EARTH": "https://dotonearth.bandcamp.com/"
+    }
   },
   {
     "date": "2025-12-20",
@@ -1062,7 +1113,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2025-12-13_dury.jpg"
+    "poster": "2025-2026/2025-12-13_dury.jpg",
+    "bandLinks": {
+      "DURY DAVA": "https://durydava-innerear.bandcamp.com/"
+    }
   },
   {
     "date": "2025-12-10",
@@ -1121,7 +1175,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2025-11-29_gnaal.jpg"
+    "poster": "2025-2026/2025-11-29_gnaal.jpg",
+    "bandLinks": {
+      "GNAAL": "https://gnaal.bandcamp.com/"
+    }
   },
   {
     "date": "2025-11-26",
@@ -1151,7 +1208,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2025-11-22_gynoid.jpg"
+    "poster": "2025-2026/2025-11-22_gynoid.jpg",
+    "bandLinks": {
+      "GYNOID": "https://gynoid1.bandcamp.com/album/the-hunger-artist-show"
+    }
   },
   {
     "date": "2025-11-19",
@@ -1181,7 +1241,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2025-11-15_zevedeus.jpg"
+    "poster": "2025-2026/2025-11-15_zevedeus.jpg",
+    "bandLinks": {
+      "SONS OF ZEVEDEUS": "https://sonsofzevedeus.bandcamp.com/"
+    }
   },
   {
     "date": "2025-11-12",
@@ -1241,7 +1304,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2025-2026/2025-10-11_chaotic.jpg"
+    "poster": "2025-2026/2025-10-11_chaotic.jpg",
+    "bandLinks": {
+      "CHAOTIC END": "https://chaoticendgr.bandcamp.com/",
+      "RAPTURE": "https://rapturegreece.bandcamp.com/"
+    }
   },
   {
     "date": "2025-10-04",
@@ -1297,7 +1364,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2025-05-17_kataxnia-formoli.jpg"
+    "poster": "2024-2025/2025-05-17_kataxnia-formoli.jpg",
+    "bandLinks": {
+      "KATAXNIA": "https://kataxnia.bandcamp.com/",
+      "ΦΟΡΜΟΛΗ": "https://formolicrust.bandcamp.com/"
+    }
   },
   {
     "date": "2025-05-10",
@@ -1310,7 +1381,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2025-05-10_scarflood.jpg"
+    "poster": "2024-2025/2025-05-10_scarflood.jpg",
+    "bandLinks": {
+      "SCARFLOOD": "https://scarflood.bandcamp.com/"
+    }
   },
   {
     "date": "2025-05-03",
@@ -1324,7 +1398,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2025-05-03_hay-stealthy-pontikia.jpg"
+    "poster": "2024-2025/2025-05-03_hay-stealthy-pontikia.jpg",
+    "bandLinks": {
+      "HAY STEALTHY": "https://haystealthy.bandcamp.com/"
+    }
   },
   {
     "date": "2025-05-02",
@@ -1378,7 +1455,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2025-04-05_motordeath-chaotic.jpg"
+    "poster": "2024-2025/2025-04-05_motordeath-chaotic.jpg",
+    "bandLinks": {
+      "MOTORDEATH": "https://motordeath.bandcamp.com/"
+    }
   },
   {
     "date": "2025-03-29",
@@ -1422,7 +1502,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2025-03-22_anifora-nterti-dancing.jpg"
+    "poster": "2024-2025/2025-03-22_anifora-nterti-dancing.jpg",
+    "bandLinks": {
+      "ΑΝΗΦΟΡΑ": "https://anifora.bandcamp.com/album/-",
+      "ΝΤΕΡΤΙ DANCING": "https://ntertidancing.bandcamp.com/"
+    }
   },
   {
     "date": "2025-03-21",
@@ -1468,7 +1552,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2025-03-08_falooda-the-depressants.jpg"
+    "poster": "2024-2025/2025-03-08_falooda-the-depressants.jpg",
+    "bandLinks": {
+      "FALOODA": "https://falooda.bandcamp.com/"
+    }
   },
   {
     "date": "2025-03-07",
@@ -1498,7 +1585,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2025-03-01_adaeis_afiloxeno_soma.jpg"
+    "poster": "2024-2025/2025-03-01_adaeis_afiloxeno_soma.jpg",
+    "bandLinks": {
+      "ΑΔΑΕΙΣ": "https://adaeis.bandcamp.com/",
+      "ΑΦΙΛΟΞΕΝΟ ΣΩΜΑ": "https://www.facebook.com/AfiloxenoSwma/"
+    }
   },
   {
     "date": "2025-02-26",
@@ -1528,7 +1619,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2025-02-22_yovel-gnaal_fb.jpg"
+    "poster": "2024-2025/2025-02-22_yovel-gnaal_fb.jpg",
+    "bandLinks": {
+      "YOVEL": "https://yovel.bandcamp.com/",
+      "GNAAL": "https://gnaal.bandcamp.com/"
+    }
   },
   {
     "date": "2025-02-19",
@@ -1560,7 +1655,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2025-02-15_taylor-savage-ollavia-sirap-ouroboros.jpg"
+    "poster": "2024-2025/2025-02-15_taylor-savage-ollavia-sirap-ouroboros.jpg",
+    "bandLinks": {
+      "TAYLOR SAVAGE": "https://taylorsavage.bandcamp.com/",
+      "SIRAP": "https://sirap.bandcamp.com/"
+    }
   },
   {
     "date": "2025-02-12",
@@ -1635,7 +1734,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2025-01-24_cucumba-mellow-lizard.jpg"
+    "poster": "2024-2025/2025-01-24_cucumba-mellow-lizard.jpg",
+    "bandLinks": {
+      "CUCUMBA": "https://cucumband.bandcamp.com/",
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2025-01-22",
@@ -1666,7 +1769,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2025-01-18_kalte-nacht-incirrina-humachines.jpg"
+    "poster": "2024-2025/2025-01-18_kalte-nacht-incirrina-humachines.jpg",
+    "bandLinks": {
+      "KALTE NACHT": "https://kaltenacht.bandcamp.com/",
+      "INCIRRINA": "https://incirrina.bandcamp.com/"
+    }
   },
   {
     "date": "2025-01-15",
@@ -1697,7 +1804,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2025-01-11_tzoni-mpi-black-spirit-x-ace-gee-three.jpg"
+    "poster": "2024-2025/2025-01-11_tzoni-mpi-black-spirit-x-ace-gee-three.jpg",
+    "bandLinks": {
+      "ΤΖΟΝΙ ΜΠΙ": "https://giannisbiliris.bandcamp.com/"
+    }
   },
   {
     "date": "2025-01-08",
@@ -1743,7 +1853,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2024-12-14_nothing-thrives-thymics.jpg"
+    "poster": "2024-2025/2024-12-14_nothing-thrives-thymics.jpg",
+    "bandLinks": {
+      "NOTHING THRIVES": "https://nothingthrives.bandcamp.com/"
+    }
   },
   {
     "date": "2024-12-13",
@@ -1783,7 +1896,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2024-12-07_bus-the-unknown-secretary-cosmic-plunge.jpg"
+    "poster": "2024-2025/2024-12-07_bus-the-unknown-secretary-cosmic-plunge.jpg",
+    "bandLinks": {
+      "BUS THE UNKNOWN SECRETARY": "https://bustheunknownsecretary.bandcamp.com/",
+      "COSMIC PLUNGE": "https://cosmicplunge.bandcamp.com/"
+    }
   },
   {
     "date": "2024-12-04",
@@ -1813,7 +1930,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2024-11-30_the-vulcan-itch-kalyva.jpg"
+    "poster": "2024-2025/2024-11-30_the-vulcan-itch-kalyva.jpg",
+    "bandLinks": {
+      "THE VULCAN ITCH": "https://thevulcanitch.bandcamp.com/"
+    }
   },
   {
     "date": "2024-11-27",
@@ -1843,7 +1963,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2024-11-23_the-sexy-christians-baby-cult.jpg"
+    "poster": "2024-2025/2024-11-23_the-sexy-christians-baby-cult.jpg",
+    "bandLinks": {
+      "THE SEXY CHRISTIANS": "https://thesexychristians.bandcamp.com/music"
+    }
   },
   {
     "date": "2024-11-20",
@@ -1874,7 +1997,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2024-11-16_the-man-and-his-failures-pre-emptive-strike-01-asylum-promises.jpg"
+    "poster": "2024-2025/2024-11-16_the-man-and-his-failures-pre-emptive-strike-01-asylum-promises.jpg",
+    "bandLinks": {
+      "THE MAN AND HIS FAILURES": "https://themanandhisfailures.bandcamp.com/",
+      "PRE-EMPTIVE STRIKE 0.1": "https://preemptivestrike01.bandcamp.com/"
+    }
   },
   {
     "date": "2024-11-13",
@@ -1904,7 +2031,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2024-11-09_mormo-chaotic.jpg"
+    "poster": "2024-2025/2024-11-09_mormo-chaotic.jpg",
+    "bandLinks": {
+      "ΜΟΡΜΩ": "https://mormocrust.bandcamp.com/"
+    }
   },
   {
     "date": "2024-11-02",
@@ -1919,7 +2049,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2024-11-02_drama-komikoy-and-the-drumoulins-black-spirit-logoy-charin.jpg"
+    "poster": "2024-2025/2024-11-02_drama-komikoy-and-the-drumoulins-black-spirit-logoy-charin.jpg",
+    "bandLinks": {
+      "ΛΟΓΟΥ ΧΑΡΙΝ": "https://logouxarin.bandcamp.com/"
+    }
   },
   {
     "date": "2024-10-26",
@@ -1933,7 +2066,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2024-10-26_stoma-feta-nagasaki.jpg"
+    "poster": "2024-2025/2024-10-26_stoma-feta-nagasaki.jpg",
+    "bandLinks": {
+      "ΣΤΟΜΑ": "https://stomagr.bandcamp.com/"
+    }
   },
   {
     "date": "2024-10-19",
@@ -1947,7 +2083,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2024-10-19_seer-of-the-void-okwaho.jpg"
+    "poster": "2024-2025/2024-10-19_seer-of-the-void-okwaho.jpg",
+    "bandLinks": {
+      "SEER OF THE VOID": "https://seerofthevoid.bandcamp.com/",
+      "OKWAHO": "https://okwaho.bandcamp.com/"
+    }
   },
   {
     "date": "2024-10-12",
@@ -1961,7 +2101,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2024-10-12_mellow lizzrad.jpg"
+    "poster": "2024-2025/2024-10-12_mellow lizzrad.jpg",
+    "bandLinks": {
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2024-10-05",
@@ -1975,7 +2118,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2024-2025/2024-10-05_xviv-and-sirap-live-electronix.jpg"
+    "poster": "2024-2025/2024-10-05_xviv-and-sirap-live-electronix.jpg",
+    "bandLinks": {
+      "ΑΦΙΛΟΞΕΝΟ ΣΩΜΑ": "https://www.facebook.com/AfiloxenoSwma/"
+    }
   },
   {
     "date": "2024-09-21",
@@ -2002,7 +2148,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-07-20_demaximam.jpg"
+    "poster": "2023-2024/2024-07-20_demaximam.jpg",
+    "bandLinks": {
+      "ΔΕΜΑΞΗΜΑΜ": "https://demaximam.bandcamp.com/",
+      "PRINCE OF LILLIES": "https://princeoflilies.bandcamp.com/"
+    }
   },
   {
     "date": "2024-07-09",
@@ -2015,7 +2165,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-07-09_myturn.jpg"
+    "poster": "2023-2024/2024-07-09_myturn.jpg",
+    "bandLinks": {
+      "MY TURN": "https://myturn.bandcamp.com/"
+    }
   },
   {
     "date": "2024-06-29",
@@ -2044,7 +2197,11 @@ export const events: Event[] = [
       "rastapank",
       "stoa60"
     ],
-    "poster": "2023-2024/2024-06-01_impedance_konops.jpg"
+    "poster": "2023-2024/2024-06-01_impedance_konops.jpg",
+    "bandLinks": {
+      "IMPEDANCE": "https://soundcloud.com/user-27373899",
+      "SIRAP": "https://sirap.bandcamp.com/"
+    }
   },
   {
     "date": "2024-05-18",
@@ -2058,7 +2215,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-05-18_sun-of-nothing-kalyva.jpg"
+    "poster": "2023-2024/2024-05-18_sun-of-nothing-kalyva.jpg",
+    "bandLinks": {
+      "SUN OF NOTHING": "https://sunofnothing.bandcamp.com/"
+    }
   },
   {
     "date": "2024-05-10",
@@ -2072,7 +2232,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-05-10_cheimeria-narki-afiloxeno-soma.jpg"
+    "poster": "2023-2024/2024-05-10_cheimeria-narki-afiloxeno-soma.jpg",
+    "bandLinks": {
+      "ΑΦΙΛΟΞΕΝΟ ΣΩΜΑ": "https://www.facebook.com/AfiloxenoSwma/"
+    }
   },
   {
     "date": "2024-04-20",
@@ -2113,7 +2276,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-04-05_soft-skull-mellow-lizard.jpg"
+    "poster": "2023-2024/2024-04-05_soft-skull-mellow-lizard.jpg",
+    "bandLinks": {
+      "$OFT $KULL": "https://ssoftsskull.bandcamp.com/",
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2024-03-30",
@@ -2127,7 +2294,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-03-30_the-stress-the-flat-surfers.jpg"
+    "poster": "2023-2024/2024-03-30_the-stress-the-flat-surfers.jpg",
+    "bandLinks": {
+      "THE STRESS": "https://thestress.bandcamp.com/"
+    }
   },
   {
     "date": "2024-03-23",
@@ -2141,7 +2311,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-03-23_amken-axeon.jpg"
+    "poster": "2023-2024/2024-03-23_amken-axeon.jpg",
+    "bandLinks": {
+      "AMKEN": "https://amken.bandcamp.com/"
+    }
   },
   {
     "date": "2024-03-15",
@@ -2155,7 +2328,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-03-15_omichli-the-depressants.jpg"
+    "poster": "2023-2024/2024-03-15_omichli-the-depressants.jpg",
+    "bandLinks": {
+      "ΟΜΙΧΛΗ": "https://www.facebook.com/OMIXLH-490071997701042"
+    }
   },
   {
     "date": "2024-03-02",
@@ -2169,7 +2345,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-02-03_scarflood-kalyva.jpg"
+    "poster": "2023-2024/2024-02-03_scarflood-kalyva.jpg",
+    "bandLinks": {
+      "SCARFLOOD": "https://scarflood.bandcamp.com/"
+    }
   },
   {
     "date": "2024-02-24",
@@ -2183,7 +2362,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-02-24_sadhus.jpg"
+    "poster": "2023-2024/2024-02-24_sadhus.jpg",
+    "bandLinks": {
+      "SADHUS (THE SMOKING COMMUNITY)": "https://sadhus.bandcamp.com/",
+      "COSMIC PLUNGE": "https://cosmicplunge.bandcamp.com/"
+    }
   },
   {
     "date": "2024-02-17",
@@ -2210,7 +2393,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-02-10_cold-i-humachines.jpg"
+    "poster": "2023-2024/2024-02-10_cold-i-humachines.jpg",
+    "bandLinks": {
+      "COLD I": "https://coldi.bandcamp.com/"
+    }
   },
   {
     "date": "2024-02-03",
@@ -2237,7 +2423,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-01-27_methysmena-xotika-afiloxeno-soma.jpg"
+    "poster": "2023-2024/2024-01-27_methysmena-xotika-afiloxeno-soma.jpg",
+    "bandLinks": {
+      "ΜΕΘΥΣΜΕΝΑ ΞΩΤΙΚΑ": "http://www.methismenaxotika.gr/",
+      "ΑΦΙΛΟΞΕΝΟ ΣΩΜΑ": "https://www.facebook.com/AfiloxenoSwma/"
+    }
   },
   {
     "date": "2024-01-19",
@@ -2251,7 +2441,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-01-19_PTTD_humachines.jpg"
+    "poster": "2023-2024/2024-01-19_PTTD_humachines.jpg",
+    "bandLinks": {
+      "PSYCHEDELIC TRIPS TO DEATH": "https://pttd.bandcamp.com/"
+    }
   },
   {
     "date": "2024-01-13",
@@ -2266,7 +2459,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2024-01-13_taf-lathos-twinsanity-dj-micro.jpg"
+    "poster": "2023-2024/2024-01-13_taf-lathos-twinsanity-dj-micro.jpg",
+    "bandLinks": {
+      "TWINSANITY": "https://twinsanitycrew.bandcamp.com/",
+      "DJ MICRO": "https://open.spotify.com/artist/0J4lHAa57H256dC5zWt1PR"
+    }
   },
   {
     "date": "2024-01-06",
@@ -2306,7 +2503,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2023-12-16_chronoboros-futile-mating-tactics.jpg"
+    "poster": "2023-2024/2023-12-16_chronoboros-futile-mating-tactics.jpg",
+    "bandLinks": {
+      "CHRONOBOROS": "https://chronoboros.bandcamp.com/",
+      "FUTILE MATING TACTICS": "https://thefutilematingtactics.bandcamp.com/music"
+    }
   },
   {
     "date": "2023-12-09",
@@ -2320,7 +2521,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2023-12-09_frenzee-thymics.jpg"
+    "poster": "2023-2024/2023-12-09_frenzee-thymics.jpg",
+    "bandLinks": {
+      "FRENZEE": "https://frenzee.bandcamp.com/"
+    }
   },
   {
     "date": "2023-12-08",
@@ -2333,7 +2537,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2023-12-08_venus.jpg"
+    "poster": "2023-2024/2023-12-08_venus.jpg",
+    "bandLinks": {
+      "VENUS VOLCANISM": "https://venusvolcanism.bandcamp.com/"
+    }
   },
   {
     "date": "2023-11-25",
@@ -2347,7 +2554,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2023-11-25_feral-kids-the-flat-surfers.jpg"
+    "poster": "2023-2024/2023-11-25_feral-kids-the-flat-surfers.jpg",
+    "bandLinks": {
+      "FERAL KIDS": "https://feralkids666.bandcamp.com/music"
+    }
   },
   {
     "date": "2023-11-18",
@@ -2363,7 +2573,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2023-11-18_sci-fi-river-anima-black-spirit-x-ace.jpg"
+    "poster": "2023-2024/2023-11-18_sci-fi-river-anima-black-spirit-x-ace.jpg",
+    "bandLinks": {
+      "SCI-FI RIVER": "https://scifiriver.bandcamp.com/"
+    }
   },
   {
     "date": "2023-11-11",
@@ -2391,7 +2604,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2023-11-05_mocm-and-sicksack.jpg"
+    "poster": "2023-2024/2023-11-05_mocm-and-sicksack.jpg",
+    "bandLinks": {
+      "SICKSACK": "https://sicksack.bandcamp.com/"
+    }
   },
   {
     "date": "2023-09-23",
@@ -2405,7 +2621,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2023-2024/2023-09-23_lostbodies_lostre.jpg"
+    "poster": "2023-2024/2023-09-23_lostbodies_lostre.jpg",
+    "bandLinks": {
+      "LOST BODIES": "https://lostbodies.bandcamp.com/",
+      "LOS TRE": "https://lostre.bandcamp.com/"
+    }
   },
   {
     "date": "2023-07-23",
@@ -2419,7 +2639,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-07-23_greenandhumachiens.jpg"
+    "poster": "2022-2023/2023-07-23_greenandhumachiens.jpg",
+    "bandLinks": {
+      "GREEN WAS GREENER": "https://greenwasgreener.bandcamp.com/"
+    }
   },
   {
     "date": "2023-06-10",
@@ -2433,7 +2656,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-06-10_hexis-ps-stamps-back.jpg"
+    "poster": "2022-2023/2023-06-10_hexis-ps-stamps-back.jpg",
+    "bandLinks": {
+      "HEXIS": "https://soundcloud.com/vmklsound",
+      "PS STAMPS BACK": "https://psstampsback.bandcamp.com/"
+    }
   },
   {
     "date": "2023-05-27",
@@ -2450,7 +2677,13 @@ export const events: Event[] = [
       "rastapank",
       "stoa60"
     ],
-    "poster": "2022-2023/2023-05-27_koobatopia_fest.jpg"
+    "poster": "2022-2023/2023-05-27_koobatopia_fest.jpg",
+    "bandLinks": {
+      "KOOBA TERCU": "https://koobatercu.bandcamp.com/",
+      "THE BOOMS": "https://www.facebook.com/thebooms777",
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/",
+      "HEMINGWAYS": "https://hemingways.bandcamp.com/"
+    }
   },
   {
     "date": "2023-05-23",
@@ -2538,7 +2771,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-04-29_orymagdos-yakuza.jpg"
+    "poster": "2022-2023/2023-04-29_orymagdos-yakuza.jpg",
+    "bandLinks": {
+      "ΟΡΥΜΑΓΔΟΣ": "https://orimagdos.bandcamp.com/"
+    }
   },
   {
     "date": "2023-04-22",
@@ -2552,7 +2788,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-04-22_adaeis-afiloxeno-soma.jpg"
+    "poster": "2022-2023/2023-04-22_adaeis-afiloxeno-soma.jpg",
+    "bandLinks": {
+      "ΑΔΑΕΙΣ": "https://adaeis.bandcamp.com/",
+      "ΑΦΙΛΟΞΕΝΟ ΣΩΜΑ": "https://www.facebook.com/AfiloxenoSwma/"
+    }
   },
   {
     "date": "2023-04-08",
@@ -2568,7 +2808,12 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-04-08_nite-visita-kostadis-rcrender-echo-canyon-turboteeth.jpg"
+    "poster": "2022-2023/2023-04-08_nite-visita-kostadis-rcrender-echo-canyon-turboteeth.jpg",
+    "bandLinks": {
+      "KOSTADIS": "https://kostadis.bandcamp.com/",
+      "ECHO CANYON": "https://echocanyon.bandcamp.com/",
+      "TURBO TEETH": "https://turboteeth.bandcamp.com/"
+    }
   },
   {
     "date": "2023-04-01",
@@ -2582,7 +2827,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-04-01_chain-cult-thymics.jpg"
+    "poster": "2022-2023/2023-04-01_chain-cult-thymics.jpg",
+    "bandLinks": {
+      "CHAIN CULT": "https://chaincult.bandcamp.com/"
+    }
   },
   {
     "date": "2023-03-25",
@@ -2611,7 +2859,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-03-18_commuter.jpg"
+    "poster": "2022-2023/2023-03-18_commuter.jpg",
+    "bandLinks": {
+      "COMMUTER": "https://commuter.bandcamp.com/"
+    }
   },
   {
     "date": "2023-03-11",
@@ -2625,7 +2876,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-03-11_zakula-scarflood.jpg"
+    "poster": "2022-2023/2023-03-11_zakula-scarflood.jpg",
+    "bandLinks": {
+      "ZAKULA": "https://zakula.bandcamp.com/",
+      "SCARFLOOD": "https://scarflood.bandcamp.com/"
+    }
   },
   {
     "date": "2023-03-04",
@@ -2639,7 +2894,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-03-04_never-trust-enteron-imisy.jpg"
+    "poster": "2022-2023/2023-03-04_never-trust-enteron-imisy.jpg",
+    "bandLinks": {
+      "NEVER-TRUST": "https://never-trust.bandcamp.com/",
+      "ΕΝΤΕΡΟΝ ΗΜΙΣΥ": "https://www.facebook.com/enteronhmisu"
+    }
   },
   {
     "date": "2023-02-25",
@@ -2666,7 +2925,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-02-17_psarogiorgis-xefreno-aerostato.jpg"
+    "poster": "2022-2023/2023-02-17_psarogiorgis-xefreno-aerostato.jpg",
+    "bandLinks": {
+      "ΞΕΦΡΕΝΟ ΑΕΡΟΣΤΑΤΟ": "https://www.facebook.com/franticaerostat/?locale=el_GR"
+    }
   },
   {
     "date": "2023-02-11",
@@ -2693,7 +2955,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-02-04_junkwolvz-legacy.jpg"
+    "poster": "2022-2023/2023-02-04_junkwolvz-legacy.jpg",
+    "bandLinks": {
+      "JUNKWOLVZ": "https://www.youtube.com/@junkwolvz375"
+    }
   },
   {
     "date": "2023-01-28",
@@ -2707,7 +2972,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-01-28_falkonera-pirates-city.jpg"
+    "poster": "2022-2023/2023-01-28_falkonera-pirates-city.jpg",
+    "bandLinks": {
+      "ΦΑΛΚΟΝΕΡΑ": "https://falkonera.bandcamp.com/",
+      "PIRATES CITY": "https://piratescity.bandcamp.com/"
+    }
   },
   {
     "date": "2023-01-14",
@@ -2721,7 +2990,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2023-01-14_toxika-apovlita-manakula.jpg"
+    "poster": "2022-2023/2023-01-14_toxika-apovlita-manakula.jpg",
+    "bandLinks": {
+      "ΤΟΞΙΚΑ ΑΠΟΒΛΗΤΑ": "https://toxikaapovlita.bandcamp.com/",
+      "MANAKULA": "https://www.facebook.com/manakulachania"
+    }
   },
   {
     "date": "2022-12-17",
@@ -2735,7 +3008,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2022-12-17_hailsteel-axeon.jpg"
+    "poster": "2022-2023/2022-12-17_hailsteel-axeon.jpg",
+    "bandLinks": {
+      "HAILSTEEL": "https://hailsteel.bandcamp.com/"
+    }
   },
   {
     "date": "2022-12-09",
@@ -2750,7 +3026,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2022-12-09_ektos-elegchoy-otompritsi-motori-the-flat-surfers.jpg"
+    "poster": "2022-2023/2022-12-09_ektos-elegchoy-otompritsi-motori-the-flat-surfers.jpg",
+    "bandLinks": {
+      "ΟΤΟΜΠΡΙΤΣΙ ΜΟΤΟΡΙ": "https://otompritsisuperdeluxe.bandcamp.com/"
+    }
   },
   {
     "date": "2022-12-03",
@@ -2764,7 +3043,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2022-12-03_neo-teras-humachines.jpg"
+    "poster": "2022-2023/2022-12-03_neo-teras-humachines.jpg",
+    "bandLinks": {
+      "NEO TERAS": "https://neoteras.bandcamp.com/"
+    }
   },
   {
     "date": "2022-11-26",
@@ -2777,7 +3059,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2022-11-26_bus-the-unknown-secretary.jpg"
+    "poster": "2022-2023/2022-11-26_bus-the-unknown-secretary.jpg",
+    "bandLinks": {
+      "BUS THE UNKNOWN SECRETARY": "https://bustheunknownsecretary.bandcamp.com/"
+    }
   },
   {
     "date": "2022-11-19",
@@ -2791,7 +3076,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2022-11-19_rampage-frenzee.jpg"
+    "poster": "2022-2023/2022-11-19_rampage-frenzee.jpg",
+    "bandLinks": {
+      "FRENZEE": "https://frenzee.bandcamp.com/"
+    }
   },
   {
     "date": "2022-11-12",
@@ -2806,7 +3094,11 @@ export const events: Event[] = [
     "organiser": [
       "ba2037"
     ],
-    "poster": "2022-2023/2022-11-12-Ollavia.jpg"
+    "poster": "2022-2023/2022-11-12-Ollavia.jpg",
+    "bandLinks": {
+      "STYLIANOS OU": "https://stylianosou.bandcamp.com/",
+      "MIZI": "https://loskop.radio/producers/mizi/"
+    }
   },
   {
     "date": "2022-11-05",
@@ -2820,7 +3112,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2022-11-05_lame-beach-mellow-lizard.jpg"
+    "poster": "2022-2023/2022-11-05_lame-beach-mellow-lizard.jpg",
+    "bandLinks": {
+      "LAME BEACH": "https://lamebeach.bandcamp.com/",
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2022-10-21",
@@ -2848,7 +3144,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2022-10-15_gemma-twentyseven.jpg"
+    "poster": "2022-2023/2022-10-15_gemma-twentyseven.jpg",
+    "bandLinks": {
+      "GEMMA": "https://www.facebook.com/GemmaCrete/about_places"
+    }
   },
   {
     "date": "2022-10-07",
@@ -2875,7 +3174,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2022-2023/2022-10-01_dury-dava-green-was-greener.jpg"
+    "poster": "2022-2023/2022-10-01_dury-dava-green-was-greener.jpg",
+    "bandLinks": {
+      "DURY DAVA": "https://durydava-innerear.bandcamp.com/",
+      "GREEN WAS GREENER": "https://greenwasgreener.bandcamp.com/"
+    }
   },
   {
     "date": "2022-07-16",
@@ -2905,7 +3208,13 @@ export const events: Event[] = [
     "organiser": [
       "rastapank"
     ],
-    "poster": "2021-2022/2022-07-13-pozitronics_fest.jpg"
+    "poster": "2021-2022/2022-07-13-pozitronics_fest.jpg",
+    "bandLinks": {
+      "CENTRAL POZITRONICS": "https://centralpozitronics.bandcamp.com/",
+      "FRENZEE": "https://frenzee.bandcamp.com/",
+      "KRATS": "https://krats.bandcamp.com/",
+      "GEMMA": "https://www.facebook.com/GemmaCrete/about_places"
+    }
   },
   {
     "date": "2022-06-17",
@@ -2919,7 +3228,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2021-2022/2022-06-17_screaming_fly_afilokseno.jpg"
+    "poster": "2021-2022/2022-06-17_screaming_fly_afilokseno.jpg",
+    "bandLinks": {
+      "SCREAMING FLY": "https://thescreamingfly1.bandcamp.com/",
+      "ΑΦΙΛΟΞΕΝΟ ΣΩΜΑ": "https://www.facebook.com/AfiloxenoSwma/"
+    }
   },
   {
     "date": "2022-06-11",
@@ -2934,7 +3247,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2021-2022/2022-06-11_fertility_black_fest.jpg"
+    "poster": "2021-2022/2022-06-11_fertility_black_fest.jpg",
+    "bandLinks": {
+      "COSMIC SHADOWS": "https://cosmicshadows.bandcamp.com/",
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2022-05-28",
@@ -2963,7 +3280,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2021-2022/2022-04-30_proletkult.jpg"
+    "poster": "2021-2022/2022-04-30_proletkult.jpg",
+    "bandLinks": {
+      "KICKING NERVE": "https://kickingnerve.bandcamp.com/"
+    }
   },
   {
     "date": "2021-11-05",
@@ -2979,7 +3299,10 @@ export const events: Event[] = [
       "rastapank",
       "ba2037"
     ],
-    "poster": "2021-2022/2021-11-05_hekate.jpg"
+    "poster": "2021-2022/2021-11-05_hekate.jpg",
+    "bandLinks": {
+      "HEKATE": "https://hekatepunk.bandcamp.com/"
+    }
   },
   {
     "date": "2021-09-25",
@@ -2995,7 +3318,11 @@ export const events: Event[] = [
       "rastapank",
       "stoa60"
     ],
-    "poster": "2021-2022/2021-09-25_mellow_otobritsi_thymics.jpg"
+    "poster": "2021-2022/2021-09-25_mellow_otobritsi_thymics.jpg",
+    "bandLinks": {
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/",
+      "ΟΤΟΜΠΡΙΤΣΙ ΜΟΤΟΡΙ": "https://otompritsisuperdeluxe.bandcamp.com/"
+    }
   },
   {
     "date": "2021-09-18",
@@ -3009,7 +3336,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2021-2022/2021-09-18_adaeis.jpg"
+    "poster": "2021-2022/2021-09-18_adaeis.jpg",
+    "bandLinks": {
+      "ΑΔΑΕΙΣ": "https://adaeis.bandcamp.com/"
+    }
   },
   {
     "date": "2021-09-11",
@@ -3023,7 +3353,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2021-2022/2021-09-11_nerves_babycult.jpg"
+    "poster": "2021-2022/2021-09-11_nerves_babycult.jpg",
+    "bandLinks": {
+      "NERRVES": "https://nerrves.bandcamp.com/"
+    }
   },
   {
     "date": "2021-07-24",
@@ -3052,7 +3385,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2020-2021/2021-05-14_lost_bodies_sclavos.jpg"
+    "poster": "2020-2021/2021-05-14_lost_bodies_sclavos.jpg",
+    "bandLinks": {
+      "LOST BODIES": "https://lostbodies.bandcamp.com/"
+    }
   },
   {
     "date": "2020-07-11",
@@ -3067,7 +3403,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2020-07-11_dramachine.jpg"
+    "poster": "2019-2020/2020-07-11_dramachine.jpg",
+    "bandLinks": {
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2020-06-19",
@@ -3094,7 +3433,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2020-03-07_yellow-devil-sauce-okwaho.jpg"
+    "poster": "2019-2020/2020-03-07_yellow-devil-sauce-okwaho.jpg",
+    "bandLinks": {
+      "YELLOW DEVIL SAUCE": "https://yellowdevilsauce.bandcamp.com/",
+      "OKWAHO": "https://okwaho.bandcamp.com/"
+    }
   },
   {
     "date": "2020-02-29",
@@ -3108,7 +3451,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2020-02-29_never-trust-below-the-bottom.jpg"
+    "poster": "2019-2020/2020-02-29_never-trust-below-the-bottom.jpg",
+    "bandLinks": {
+      "NEVER-TRUST": "https://never-trust.bandcamp.com/",
+      "BELOW THE BOTTOM": "https://belowthebottom.bandcamp.com/"
+    }
   },
   {
     "date": "2020-02-15",
@@ -3122,7 +3469,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2020-02-15_grandmaster-cockroach-mellow-lizard.jpg"
+    "poster": "2019-2020/2020-02-15_grandmaster-cockroach-mellow-lizard.jpg",
+    "bandLinks": {
+      "GRANDMASTER COCKROACH": "https://grandmastercockroach.bandcamp.com/",
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2020-02-08",
@@ -3136,7 +3487,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2020-02-08_motiff-baby-cult.jpg"
+    "poster": "2019-2020/2020-02-08_motiff-baby-cult.jpg",
+    "bandLinks": {
+      "MOTIFF": "https://www.facebook.com/themotiffmusic"
+    }
   },
   {
     "date": "2020-02-01",
@@ -3150,7 +3504,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2020-02-01_yovel-dementia.jpg"
+    "poster": "2019-2020/2020-02-01_yovel-dementia.jpg",
+    "bandLinks": {
+      "YOVEL": "https://yovel.bandcamp.com/"
+    }
   },
   {
     "date": "2020-01-26",
@@ -3164,7 +3521,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2020-01-26_the-sexy-christians-thymics.jpg"
+    "poster": "2019-2020/2020-01-26_the-sexy-christians-thymics.jpg",
+    "bandLinks": {
+      "THE SEXY CHRISTIANS": "https://thesexychristians.bandcamp.com/music"
+    }
   },
   {
     "date": "2020-01-25",
@@ -3178,7 +3538,10 @@ export const events: Event[] = [
     "organiser": [
       "ba2037"
     ],
-    "poster": "2019-2020/2020-01-25_Lycurgus.jpg"
+    "poster": "2019-2020/2020-01-25_Lycurgus.jpg",
+    "bandLinks": {
+      "IMPEDANCE": "https://soundcloud.com/user-27373899"
+    }
   },
   {
     "date": "2020-01-19",
@@ -3207,7 +3570,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2020-01-18_below-the-bottom-reprisal_v2.jpg"
+    "poster": "2019-2020/2020-01-18_below-the-bottom-reprisal_v2.jpg",
+    "bandLinks": {
+      "BELOW THE BOTTOM": "https://belowthebottom.bandcamp.com/"
+    }
   },
   {
     "date": "2020-01-11",
@@ -3221,7 +3587,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2020-01-11_nurse-of-war-otompritsi-motori.jpg"
+    "poster": "2019-2020/2020-01-11_nurse-of-war-otompritsi-motori.jpg",
+    "bandLinks": {
+      "NURSE OF WAR": "https://nurseofwar.bandcamp.com/",
+      "ΟΤΟΜΠΡΙΤΣΙ ΜΟΤΟΡΙ": "https://otompritsisuperdeluxe.bandcamp.com/"
+    }
   },
   {
     "date": "2020-01-04",
@@ -3235,7 +3605,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2020-01-04_tidal-shock-primo-bake.jpg"
+    "poster": "2019-2020/2020-01-04_tidal-shock-primo-bake.jpg",
+    "bandLinks": {
+      "TIDAL SHOCK": "https://tidalshock.bandcamp.com/",
+      "PRIMO BAKE": "https://primobake.bandcamp.com/"
+    }
   },
   {
     "date": "2019-12-14",
@@ -3249,7 +3623,11 @@ export const events: Event[] = [
     "organiser": [
       "ba2037"
     ],
-    "poster": "2019-2020/2019-12-14_MOLFETUS.jpg"
+    "poster": "2019-2020/2019-12-14_MOLFETUS.jpg",
+    "bandLinks": {
+      "PS STAMPS BACK": "https://psstampsback.bandcamp.com/",
+      "MOLFETUS": "https://soundcloud.com/molfetus"
+    }
   },
   {
     "date": "2019-12-12",
@@ -3266,7 +3644,13 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2019-12-12_drama.jpg"
+    "poster": "2019-2020/2019-12-12_drama.jpg",
+    "bandLinks": {
+      "ΔΡΑΜΑ ΚΩΜΙΚΟΥ": "https://dramakomikou.bandcamp.com/",
+      "ΛΟΓΟΥ ΧΑΡΙΝ": "https://logouxarin.bandcamp.com/",
+      "ΣΑΙΚΟ": "https://www.youtube.com/%CF%83%CE%B1%CE%B9%CE%BA%CE%BF",
+      "NYX": "https://www.facebook.com/nyxproject"
+    }
   },
   {
     "date": "2019-12-01",
@@ -3280,7 +3664,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-01-12_head-on-little-virgin-experience.jpg"
+    "poster": "2018-2019/2019-01-12_head-on-little-virgin-experience.jpg",
+    "bandLinks": {
+      "HEAD ON": "https://headongreece.bandcamp.com/"
+    }
   },
   {
     "date": "2019-11-30",
@@ -3294,7 +3681,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2019-11-30_reverb-snatchers-the-thin-bastards.jpg"
+    "poster": "2019-2020/2019-11-30_reverb-snatchers-the-thin-bastards.jpg",
+    "bandLinks": {
+      "THE THIN BASTARDS": "https://www.facebook.com/thinbastards"
+    }
   },
   {
     "date": "2019-11-24",
@@ -3307,7 +3697,10 @@ export const events: Event[] = [
     "organiser": [
       "ba2037"
     ],
-    "poster": "2019-2020/2019-11-24_xefreno.jpg"
+    "poster": "2019-2020/2019-11-24_xefreno.jpg",
+    "bandLinks": {
+      "ΞΕΦΡΕΝΟ ΑΕΡΟΣΤΑΤΟ": "https://www.facebook.com/franticaerostat/?locale=el_GR"
+    }
   },
   {
     "date": "2019-11-23",
@@ -3321,7 +3714,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2019-11-23_hand-and-leg-humachines.jpg"
+    "poster": "2019-2020/2019-11-23_hand-and-leg-humachines.jpg",
+    "bandLinks": {
+      "HAND & LEG": "https://handandleggreece.bandcamp.com/"
+    }
   },
   {
     "date": "2019-11-16",
@@ -3335,7 +3731,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2019-11-16_threewayblock.jpg"
+    "poster": "2019-2020/2019-11-16_threewayblock.jpg",
+    "bandLinks": {
+      "THREE WAY PLANE": "https://threewayplane.bandcamp.com/",
+      "BLOCK 16": "https://www.facebook.com/BLOCK16BAND/"
+    }
   },
   {
     "date": "2019-11-09",
@@ -3349,7 +3749,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2019-11-09_visions-of-war-punkofonix.jpg"
+    "poster": "2019-2020/2019-11-09_visions-of-war-punkofonix.jpg",
+    "bandLinks": {
+      "PUNKOFONIX": "https://www.facebook.com/profile.php?id=100047209877998"
+    }
   },
   {
     "date": "2019-11-02",
@@ -3363,7 +3766,10 @@ export const events: Event[] = [
     "organiser": [
       "ba2037"
     ],
-    "poster": "2019-2020/2019-11-02_TAKEOVER1.jpg"
+    "poster": "2019-2020/2019-11-02_TAKEOVER1.jpg",
+    "bandLinks": {
+      "IMPEDANCE": "https://soundcloud.com/user-27373899"
+    }
   },
   {
     "date": "2019-10-26",
@@ -3377,7 +3783,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2019-10-26_thymics-mellow-lizard_fb.jpg"
+    "poster": "2019-2020/2019-10-26_thymics-mellow-lizard_fb.jpg",
+    "bandLinks": {
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2019-10-19",
@@ -3393,7 +3802,12 @@ export const events: Event[] = [
       "stoa60",
       "vomvos"
     ],
-    "poster": "2019-2020/2019-10-19_underworld-rises-festival-vii-embrace-of-thorns-slaughtered-priest-yovel.jpg"
+    "poster": "2019-2020/2019-10-19_underworld-rises-festival-vii-embrace-of-thorns-slaughtered-priest-yovel.jpg",
+    "bandLinks": {
+      "EMBRACE OF THORNS": "https://embraceofthorns.bandcamp.com/",
+      "SLAUGHTERED PRIEST": "https://slaughteredpriest.bandcamp.com/",
+      "YOVEL": "https://yovel.bandcamp.com/"
+    }
   },
   {
     "date": "2019-10-12",
@@ -3407,7 +3821,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2019-10-12_bazooka-gay-anniversary.jpg"
+    "poster": "2019-2020/2019-10-12_bazooka-gay-anniversary.jpg",
+    "bandLinks": {
+      "BAZOOKA": "https://bazookabzk.bandcamp.com/"
+    }
   },
   {
     "date": "2019-10-05",
@@ -3420,7 +3837,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2019-10-05_the-booms.jpg"
+    "poster": "2019-2020/2019-10-05_the-booms.jpg",
+    "bandLinks": {
+      "THE BOOMS": "https://www.facebook.com/thebooms777"
+    }
   },
   {
     "date": "2019-09-28",
@@ -3434,7 +3854,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2019-09-28_sitarsonic-bjorn-alpha.jpg"
+    "poster": "2019-2020/2019-09-28_sitarsonic-bjorn-alpha.jpg",
+    "bandLinks": {
+      "SITARSONIC": "https://sitarsonic.bandcamp.com/"
+    }
   },
   {
     "date": "2019-09-20",
@@ -3448,7 +3871,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2019-2020/2019-09-20_kohu-63-the-thin-bastards_fb.jpg"
+    "poster": "2019-2020/2019-09-20_kohu-63-the-thin-bastards_fb.jpg",
+    "bandLinks": {
+      "THE THIN BASTARDS": "https://www.facebook.com/thinbastards"
+    }
   },
   {
     "date": "2019-09-14",
@@ -3466,7 +3892,13 @@ export const events: Event[] = [
       "stoa60",
       "vomvos"
     ],
-    "poster": "2019-2020/2019-09-14_downtuneddaze_fest.jpg"
+    "poster": "2019-2020/2019-09-14_downtuneddaze_fest.jpg",
+    "bandLinks": {
+      "BUS": "https://bustheunknownsecretary.bandcamp.com/",
+      "OKWAHO": "https://okwaho.bandcamp.com/",
+      "TIDAL SHOCK": "https://tidalshock.bandcamp.com/",
+      "HASHIYA": "https://hashiya.bandcamp.com/"
+    }
   },
   {
     "date": "2019-09-07",
@@ -3509,7 +3941,12 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-07-13_tsurai2_fest.jpg"
+    "poster": "2018-2019/2019-07-13_tsurai2_fest.jpg",
+    "bandLinks": {
+      "$OFT $KULL": "https://ssoftsskull.bandcamp.com/",
+      "KOONOOPOMANA": "https://koonoopomana.bandcamp.com/",
+      "DURY DAVA": "https://durydava-innerear.bandcamp.com/"
+    }
   },
   {
     "date": "2019-06-15",
@@ -3525,7 +3962,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-06-15-dayoffertility.jpg"
+    "poster": "2018-2019/2019-06-15-dayoffertility.jpg",
+    "bandLinks": {
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2019-05-25",
@@ -3539,7 +3979,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-05-25_mazoha-blakaut.jpg"
+    "poster": "2018-2019/2019-05-25_mazoha-blakaut.jpg",
+    "bandLinks": {
+      "MAZOHA": "https://mazoha.bandcamp.com/",
+      "BLAKAUT": "https://blakaut.bandcamp.com/"
+    }
   },
   {
     "date": "2019-05-18",
@@ -3555,7 +3999,10 @@ export const events: Event[] = [
       "rastapank",
       "ba2037"
     ],
-    "poster": "2018-2019/2019-05-18_makro.jpg"
+    "poster": "2018-2019/2019-05-18_makro.jpg",
+    "bandLinks": {
+      "KRATS": "https://krats.bandcamp.com/"
+    }
   },
   {
     "date": "2019-05-16",
@@ -3572,7 +4019,10 @@ export const events: Event[] = [
       "rastapank",
       "stoa60"
     ],
-    "poster": "2018-2019/2019-05-16-makrovoutes_fest.jpg"
+    "poster": "2018-2019/2019-05-16-makrovoutes_fest.jpg",
+    "bandLinks": {
+      "TIDAL SHOCK": "https://tidalshock.bandcamp.com/"
+    }
   },
   {
     "date": "2019-05-11",
@@ -3585,7 +4035,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-05-11_agoriastonilio.jpg"
+    "poster": "2018-2019/2019-05-11_agoriastonilio.jpg",
+    "bandLinks": {
+      "ΑΓΟΡΙΑΣΤΟΝΗΛΙΟ": "https://agoriastonilio.bandcamp.com/"
+    }
   },
   {
     "date": "2019-05-04",
@@ -3612,7 +4065,11 @@ export const events: Event[] = [
     "organiser": [
       "ba2037"
     ],
-    "poster": "2018-2019/2019-04-14_kostadis.jpg"
+    "poster": "2018-2019/2019-04-14_kostadis.jpg",
+    "bandLinks": {
+      "KOSTADIS": "https://kostadis.bandcamp.com/",
+      "TURBO TEETH": "https://turboteeth.bandcamp.com/"
+    }
   },
   {
     "date": "2019-04-08",
@@ -3626,7 +4083,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-04-08_monovine-thymics.jpg"
+    "poster": "2018-2019/2019-04-08_monovine-thymics.jpg",
+    "bandLinks": {
+      "MONOVINE": "https://monovine.bandcamp.com/"
+    }
   },
   {
     "date": "2019-04-04",
@@ -3654,7 +4114,11 @@ export const events: Event[] = [
     "organiser": [
       "ba2037"
     ],
-    "poster": "2018-2019/2019-03-31_Lastdays.jpg"
+    "poster": "2018-2019/2019-03-31_Lastdays.jpg",
+    "bandLinks": {
+      "LAST DAYS OF SEX": "https://soundcloud.com/lastdaysofsex",
+      "KRATS": "https://krats.bandcamp.com/"
+    }
   },
   {
     "date": "2019-03-30",
@@ -3671,7 +4135,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-03-30_100th-anniversary-mellow-lizard-skuma-grin-humachines.jpg"
+    "poster": "2018-2019/2019-03-30_100th-anniversary-mellow-lizard-skuma-grin-humachines.jpg",
+    "bandLinks": {
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2019-03-23",
@@ -3685,7 +4152,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-03-23_little-virgin-experience-meridian-blank.jpg"
+    "poster": "2018-2019/2019-03-23_little-virgin-experience-meridian-blank.jpg",
+    "bandLinks": {
+      "MERIDIAN BLANK": "https://meridianblank.bandcamp.com/"
+    }
   },
   {
     "date": "2019-03-19",
@@ -3699,7 +4169,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-03-19_weedwolf-tidal-shock.jpg"
+    "poster": "2018-2019/2019-03-19_weedwolf-tidal-shock.jpg",
+    "bandLinks": {
+      "TIDAL SHOCK": "https://tidalshock.bandcamp.com/"
+    }
   },
   {
     "date": "2019-03-16",
@@ -3713,7 +4186,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-03-16_reprisalpvhedonism.jpg"
+    "poster": "2018-2019/2019-03-16_reprisalpvhedonism.jpg",
+    "bandLinks": {
+      "PURE VIOLENT HEDONISM": "https://www.facebook.com/profile.php?id=100064130495571"
+    }
   },
   {
     "date": "2019-03-09",
@@ -3740,7 +4216,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-03-02_duoyu-sugar-kane.jpg"
+    "poster": "2018-2019/2019-03-02_duoyu-sugar-kane.jpg",
+    "bandLinks": {
+      "DUOYU": "https://duoyuband.bandcamp.com/"
+    }
   },
   {
     "date": "2019-02-24",
@@ -3753,7 +4232,10 @@ export const events: Event[] = [
     "organiser": [
       "ba2037"
     ],
-    "poster": "2018-2019/2019-02-24_ANFS.jpg"
+    "poster": "2018-2019/2019-02-24_ANFS.jpg",
+    "bandLinks": {
+      "ANFS": "https://ra.co/dj/anfs"
+    }
   },
   {
     "date": "2019-02-23",
@@ -3781,7 +4263,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-02-16_missbrauch-the-thin-bastards.jpg"
+    "poster": "2018-2019/2019-02-16_missbrauch-the-thin-bastards.jpg",
+    "bandLinks": {
+      "THE THIN BASTARDS": "https://www.facebook.com/thinbastards"
+    }
   },
   {
     "date": "2019-02-10",
@@ -3808,7 +4293,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-02-09_cosmic-plunge-wise-astronomist.jpg"
+    "poster": "2018-2019/2019-02-09_cosmic-plunge-wise-astronomist.jpg",
+    "bandLinks": {
+      "COSMIC PLUNGE": "https://cosmicplunge.bandcamp.com/",
+      "WISE ASTRONOMIST": "https://www.facebook.com/wiseastronomist/"
+    }
   },
   {
     "date": "2019-02-02",
@@ -3822,7 +4311,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-02-02_automaton-tidal-shock.jpg"
+    "poster": "2018-2019/2019-02-02_automaton-tidal-shock.jpg",
+    "bandLinks": {
+      "AUTOMATON": "https://automatonathens.bandcamp.com/",
+      "TIDAL SHOCK": "https://tidalshock.bandcamp.com/"
+    }
   },
   {
     "date": "2019-01-26",
@@ -3836,7 +4329,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-01-26_swim-to-cape-sherpa-berdnturtle.jpg"
+    "poster": "2018-2019/2019-01-26_swim-to-cape-sherpa-berdnturtle.jpg",
+    "bandLinks": {
+      "SWIM TO CAPE SHERPA": "https://swimtocapesherpa.bandcamp.com/",
+      "BERDNTURTLE": "https://berdnturtle.bandcamp.com/"
+    }
   },
   {
     "date": "2019-01-19",
@@ -3850,7 +4347,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2019-01-19_Psychedelictrips.jpg"
+    "poster": "2018-2019/2019-01-19_Psychedelictrips.jpg",
+    "bandLinks": {
+      "PSYCHEDELIC TRIPS TO DEATH": "https://pttd.bandcamp.com/"
+    }
   },
   {
     "date": "2019-01-13",
@@ -3863,7 +4363,10 @@ export const events: Event[] = [
     "organiser": [
       "ba2037"
     ],
-    "poster": "2018-2019/2019-01-13_secondsunday.jpg"
+    "poster": "2018-2019/2019-01-13_secondsunday.jpg",
+    "bandLinks": {
+      "DEEP IN MIND": "https://deepinmind.bandcamp.com/"
+    }
   },
   {
     "date": "2019-01-12",
@@ -3877,7 +4380,10 @@ export const events: Event[] = [
     "organiser": [
       "ba2037"
     ],
-    "poster": "2019-2020/2019-12-01_tonto.jpg"
+    "poster": "2019-2020/2019-12-01_tonto.jpg",
+    "bandLinks": {
+      "KRATS": "https://krats.bandcamp.com/"
+    }
   },
   {
     "date": "2018-12-29",
@@ -3891,7 +4397,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2018-12-29_crisis-call-terrie.jpg"
+    "poster": "2018-2019/2018-12-29_crisis-call-terrie.jpg",
+    "bandLinks": {
+      "CRISIS CALL": "https://crisiscall.bandcamp.com/"
+    }
   },
   {
     "date": "2018-12-22",
@@ -3907,7 +4416,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2018-12-22_nyx-black-spirit-x-ace-mystirios-typos-skale.jpg"
+    "poster": "2018-2019/2018-12-22_nyx-black-spirit-x-ace-mystirios-typos-skale.jpg",
+    "bandLinks": {
+      "NYX": "https://www.facebook.com/nyxproject",
+      "ΜΥΣΤΗΡΙΟΣ ΤΥΠΟΣ": "https://www.facebook.com/mystiriostipos"
+    }
   },
   {
     "date": "2018-12-21",
@@ -3935,7 +4448,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2018-12-14_nerrves-mellon-snackman-iguana.jpg"
+    "poster": "2018-2019/2018-12-14_nerrves-mellon-snackman-iguana.jpg",
+    "bandLinks": {
+      "NERRVES": "https://nerrves.bandcamp.com/"
+    }
   },
   {
     "date": "2018-12-08",
@@ -3978,7 +4494,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2018-12-01_black-summer-punkofonix-strafi.jpg"
+    "poster": "2018-2019/2018-12-01_black-summer-punkofonix-strafi.jpg",
+    "bandLinks": {
+      "PUNKOFONIX": "https://www.facebook.com/profile.php?id=100047209877998",
+      "ΣΤΡΑΦΙ": "https://strafi.bandcamp.com/"
+    }
   },
   {
     "date": "2018-11-10",
@@ -3994,7 +4514,12 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2018-11-10_twinsanity-afezz-saiko-miss-zebra.jpg"
+    "poster": "2018-2019/2018-11-10_twinsanity-afezz-saiko-miss-zebra.jpg",
+    "bandLinks": {
+      "TWINSANITY": "https://twinsanitycrew.bandcamp.com/",
+      "AFEZZ": "https://open.spotify.com/artist/0mEGIOiwT01baSbQHHhxuG",
+      "ΣΑΙΚΟ": "https://www.youtube.com/%CF%83%CE%B1%CE%B9%CE%BA%CE%BF"
+    }
   },
   {
     "date": "2018-11-02",
@@ -4008,7 +4533,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2018-11-02_mark-morgan-dead-gum.jpg"
+    "poster": "2018-2019/2018-11-02_mark-morgan-dead-gum.jpg",
+    "bandLinks": {
+      "DEAD GUM": "https://deadgum.bandcamp.com/"
+    }
   },
   {
     "date": "2018-10-27",
@@ -4022,7 +4550,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2018-10-27_mellow-lizard-minerva.jpg"
+    "poster": "2018-2019/2018-10-27_mellow-lizard-minerva.jpg",
+    "bandLinks": {
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2018-10-24",
@@ -4036,7 +4567,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2018-10-24_insect-radio-below-the-bottom.jpg"
+    "poster": "2018-2019/2018-10-24_insect-radio-below-the-bottom.jpg",
+    "bandLinks": {
+      "INSECT RADIO": "https://insectradio.bandcamp.com/music",
+      "BELOW THE BOTTOM": "https://belowthebottom.bandcamp.com/"
+    }
   },
   {
     "date": "2018-10-17",
@@ -4050,7 +4585,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2018-10-17_rita-moss-ionlysleepwiththebest.jpg"
+    "poster": "2018-2019/2018-10-17_rita-moss-ionlysleepwiththebest.jpg",
+    "bandLinks": {
+      "RITA MOSS": "https://ritamosss.bandcamp.com/music"
+    }
   },
   {
     "date": "2018-10-14",
@@ -4077,7 +4615,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2018-10-06_otompritsi-motori-achaireytoi.jpg"
+    "poster": "2018-2019/2018-10-06_otompritsi-motori-achaireytoi.jpg",
+    "bandLinks": {
+      "ΟΤΟΜΠΡΙΤΣΙ ΜΟΤΟΡΙ": "https://otompritsisuperdeluxe.bandcamp.com/"
+    }
   },
   {
     "date": "2018-09-08",
@@ -4090,7 +4631,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2018-2019/2018-09-08_1000MODS_fest.jpg"
+    "poster": "2018-2019/2018-09-08_1000MODS_fest.jpg",
+    "bandLinks": {
+      "1000MODS": "https://1000mods.bandcamp.com/"
+    }
   },
   {
     "date": "2018-09-01",
@@ -4116,7 +4660,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-08-08_pirateCity.jpg"
+    "poster": "2017-2018/2018-08-08_pirateCity.jpg",
+    "bandLinks": {
+      "PIRATES CITY": "https://piratescity.bandcamp.com/"
+    }
   },
   {
     "date": "2018-07-14",
@@ -4133,7 +4680,12 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-07-14_first_tsurai_fest.jpg"
+    "poster": "2017-2018/2018-07-14_first_tsurai_fest.jpg",
+    "bandLinks": {
+      "KOOBA TERCU": "https://koobatercu.bandcamp.com/",
+      "WHAM JA": "https://whamjah.bandcamp.com/",
+      "THE PERIODS": "https://theperiods.bandcamp.com/"
+    }
   },
   {
     "date": "2018-05-25",
@@ -4149,7 +4701,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-05-25_olla-via-impedance-chrysanthemum-ouroboros.jpg"
+    "poster": "2017-2018/2018-05-25_olla-via-impedance-chrysanthemum-ouroboros.jpg",
+    "bandLinks": {
+      "IMPEDANCE": "https://soundcloud.com/user-27373899"
+    }
   },
   {
     "date": "2018-05-19",
@@ -4189,7 +4744,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-05-05_spyral-of-silence-wise-astronomist.jpg"
+    "poster": "2017-2018/2018-05-05_spyral-of-silence-wise-astronomist.jpg",
+    "bandLinks": {
+      "WISE ASTRONOMIST": "https://www.facebook.com/wiseastronomist/"
+    }
   },
   {
     "date": "2018-04-27",
@@ -4203,7 +4761,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-04-27_agoriastonilio-otobritsi-motori.jpg"
+    "poster": "2017-2018/2018-04-27_agoriastonilio-otobritsi-motori.jpg",
+    "bandLinks": {
+      "ΑΓΟΡΙΑΣΤΟΝΗΛΙΟ": "https://agoriastonilio.bandcamp.com/",
+      "ΟΤΟΜΠΡΙΤΣΙ ΜΟΤΟΡΙ": "https://otompritsisuperdeluxe.bandcamp.com/"
+    }
   },
   {
     "date": "2018-04-21",
@@ -4217,7 +4779,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-04-21_beyond-perception-oyd.jpg"
+    "poster": "2017-2018/2018-04-21_beyond-perception-oyd.jpg",
+    "bandLinks": {
+      "BEYOND PERCEPTION": "https://beyondperceptionofficial.bandcamp.com/",
+      "O.Y.D": "https://oydband.com/"
+    }
   },
   {
     "date": "2018-04-14",
@@ -4231,7 +4797,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-04-14_the-cyclothymics-thymics.jpg"
+    "poster": "2017-2018/2018-04-14_the-cyclothymics-thymics.jpg",
+    "bandLinks": {
+      "THE CYCLOTHYMICS": "https://thecyclothymics.bandcamp.com/"
+    }
   },
   {
     "date": "2018-03-31",
@@ -4245,7 +4814,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-03-31_blame-kadinsky-reprisal.jpg"
+    "poster": "2017-2018/2018-03-31_blame-kadinsky-reprisal.jpg",
+    "bandLinks": {
+      "BLAME KADINSKY": "https://blamekandinsky.bandcamp.com/"
+    }
   },
   {
     "date": "2018-03-24",
@@ -4259,7 +4831,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-03-24_chain-cult-tiffany.jpg"
+    "poster": "2017-2018/2018-03-24_chain-cult-tiffany.jpg",
+    "bandLinks": {
+      "CHAIN CULT": "https://chaincult.bandcamp.com/"
+    }
   },
   {
     "date": "2018-03-17",
@@ -4274,7 +4849,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-03-17_alien-mustangs-mellow-lizard-mellon-snackman-inguana.jpg"
+    "poster": "2017-2018/2018-03-17_alien-mustangs-mellow-lizard-mellon-snackman-inguana.jpg",
+    "bandLinks": {
+      "ALIEN MUSTANGS": "https://alienmustangs.bandcamp.com/",
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2018-03-10",
@@ -4288,7 +4867,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-03-10_pureviolenthedonism.jpg"
+    "poster": "2017-2018/2018-03-10_pureviolenthedonism.jpg",
+    "bandLinks": {
+      "CRISIS CALL": "https://crisiscall.bandcamp.com/",
+      "PURE VIOLENT HEDONISM": "https://www.facebook.com/profile.php?id=100064130495571"
+    }
   },
   {
     "date": "2018-03-09",
@@ -4303,7 +4886,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-03-09_venus-volcanism-in-atlas-impedance.jpg"
+    "poster": "2017-2018/2018-03-09_venus-volcanism-in-atlas-impedance.jpg",
+    "bandLinks": {
+      "VENUS VOLCANISM": "https://venusvolcanism.bandcamp.com/",
+      "IMPEDANCE": "https://soundcloud.com/user-27373899"
+    }
   },
   {
     "date": "2018-03-03",
@@ -4317,7 +4904,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-03-03_allochiria-hashiya.jpg"
+    "poster": "2017-2018/2018-03-03_allochiria-hashiya.jpg",
+    "bandLinks": {
+      "ALLOCHIRIA": "https://allochiria.bandcamp.com/",
+      "HASHIYA": "https://hashiya.bandcamp.com/"
+    }
   },
   {
     "date": "2018-02-24",
@@ -4345,7 +4936,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-02-17_dollars-for-deadbeats-nterti-dancing.jpg"
+    "poster": "2017-2018/2018-02-17_dollars-for-deadbeats-nterti-dancing.jpg",
+    "bandLinks": {
+      "ΝΤΕΡΤΙ DANCING": "https://ntertidancing.bandcamp.com/"
+    }
   },
   {
     "date": "2018-02-17",
@@ -4362,7 +4956,13 @@ export const events: Event[] = [
       "stoa60",
       "tameiosolidarity"
     ],
-    "poster": "2017-2018/2018-02-17_tameio.jpg"
+    "poster": "2017-2018/2018-02-17_tameio.jpg",
+    "bandLinks": {
+      "SARABANTE": "https://sarabante.bandcamp.com/",
+      "BUCHANNONS": "https://thebuchannons.bandcamp.com/",
+      "THIN BASTARDS": "https://www.facebook.com/thinbastards",
+      "OTOΜΠΡΙΤΣΙ ΜΟΤΟΡΙ": "https://otompritsisuperdeluxe.bandcamp.com/"
+    }
   },
   {
     "date": "2018-02-10",
@@ -4376,7 +4976,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-02-10_punkofonix-baby-cult.jpg"
+    "poster": "2017-2018/2018-02-10_punkofonix-baby-cult.jpg",
+    "bandLinks": {
+      "PUNKOFONIX": "https://www.facebook.com/profile.php?id=100047209877998"
+    }
   },
   {
     "date": "2018-02-03",
@@ -4391,7 +4994,12 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-02-03_turbo-teeth-tokeno-echo-canyon.jpg"
+    "poster": "2017-2018/2018-02-03_turbo-teeth-tokeno-echo-canyon.jpg",
+    "bandLinks": {
+      "TURBO TEETH": "https://turboteeth.bandcamp.com/",
+      "TOKENO": "https://tokeno.bandcamp.com/",
+      "ECHO CANYON": "https://echocanyon.bandcamp.com/"
+    }
   },
   {
     "date": "2018-01-27",
@@ -4405,7 +5013,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-01-27_kraak-adaeis.jpg"
+    "poster": "2017-2018/2018-01-27_kraak-adaeis.jpg",
+    "bandLinks": {
+      "ΑΔΑΕΙΣ": "https://adaeis.bandcamp.com/"
+    }
   },
   {
     "date": "2018-01-20",
@@ -4419,7 +5030,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2018-01-20_lost-bodies-project-mk-ultra.jpg"
+    "poster": "2017-2018/2018-01-20_lost-bodies-project-mk-ultra.jpg",
+    "bandLinks": {
+      "LOST BODIES": "https://lostbodies.bandcamp.com/"
+    }
   },
   {
     "date": "2018-01-13",
@@ -4465,7 +5079,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2017-12-09_minerva-superduty-reprisal.jpg"
+    "poster": "2017-2018/2017-12-09_minerva-superduty-reprisal.jpg",
+    "bandLinks": {
+      "MINERVA SUPERDUTY": "https://minervasuperduty.bandcamp.com/"
+    }
   },
   {
     "date": "2017-11-25",
@@ -4479,7 +5096,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2017-11-25_playground-sofia-sarri.jpg"
+    "poster": "2017-2018/2017-11-25_playground-sofia-sarri.jpg",
+    "bandLinks": {
+      "PLAYGROUNDED": "https://playgrounded.bandcamp.com/",
+      "ΣΟΦΙΑ ΣΑΡΡΗ": "https://sofiasarri.bandcamp.com/"
+    }
   },
   {
     "date": "2017-11-17",
@@ -4493,7 +5114,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2017-11-17_their-methlab-swim-to-cape-sherpa.jpg"
+    "poster": "2017-2018/2017-11-17_their-methlab-swim-to-cape-sherpa.jpg",
+    "bandLinks": {
+      "THEIR METHLAB": "https://theirmethlab.bandcamp.com/",
+      "SWIM TO CAPE SHERPA": "https://swimtocapesherpa.bandcamp.com/"
+    }
   },
   {
     "date": "2017-11-11",
@@ -4507,7 +5132,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2017-11-11_ixch-film-jacket-35.jpg"
+    "poster": "2017-2018/2017-11-11_ixch-film-jacket-35.jpg",
+    "bandLinks": {
+      "FILM JACKET 35": "https://filmjacket35.bandcamp.com/"
+    }
   },
   {
     "date": "2017-11-04",
@@ -4534,7 +5162,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2017-10-28_social-waste.jpg"
+    "poster": "2017-2018/2017-10-28_social-waste.jpg",
+    "bandLinks": {
+      "SOCIAL WASTE": "https://socialwaste.bandcamp.com/"
+    }
   },
   {
     "date": "2017-10-21",
@@ -4548,7 +5179,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2017-10-21_gemma-two-horses-and-a-cow.jpg"
+    "poster": "2017-2018/2017-10-21_gemma-two-horses-and-a-cow.jpg",
+    "bandLinks": {
+      "GEMMA": "https://www.facebook.com/GemmaCrete/about_places"
+    }
   },
   {
     "date": "2017-10-14",
@@ -4562,7 +5196,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2017-10-14_obzerv-melow-the-bottom.jpg"
+    "poster": "2017-2018/2017-10-14_obzerv-melow-the-bottom.jpg",
+    "bandLinks": {
+      "OBZERV": "https://obzerv.bandcamp.com/",
+      "MELOW THE BOTTOM": "https://belowthebottom.bandcamp.com/"
+    }
   },
   {
     "date": "2017-10-08",
@@ -4575,7 +5213,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2017-10-08_johnny-carbonaras.jpg"
+    "poster": "2017-2018/2017-10-08_johnny-carbonaras.jpg",
+    "bandLinks": {
+      "JOHNNY CARBONARAS": "https://johnnycarbonaras.bandcamp.com/"
+    }
   },
   {
     "date": "2017-10-06",
@@ -4589,7 +5230,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2017-10-06_my-turn-the-thin-bastards.jpg"
+    "poster": "2017-2018/2017-10-06_my-turn-the-thin-bastards.jpg",
+    "bandLinks": {
+      "MY TURN": "https://myturn.bandcamp.com/",
+      "THE THIN BASTARDS": "https://www.facebook.com/thinbastards"
+    }
   },
   {
     "date": "2017-09-30",
@@ -4603,7 +5248,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2017-2018/2017-09-30_DOWNTUNEDDAZED_fest.jpg"
+    "poster": "2017-2018/2017-09-30_DOWNTUNEDDAZED_fest.jpg",
+    "bandLinks": {
+      "LAST RIZZLA": "https://lastrizla.bandcamp.com/",
+      "AGNES VEIN": "https://agnesvein.bandcamp.com/"
+    }
   },
   {
     "date": "2017-09-16",
@@ -4645,7 +5294,12 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-05-06_otobritsi-motori-thymics-the-thin-bastards-sordem.jpg"
+    "poster": "2016-2017/2017-05-06_otobritsi-motori-thymics-the-thin-bastards-sordem.jpg",
+    "bandLinks": {
+      "ΟΤΟΜΠΡΙΤΣΙ ΜΟΤΟΡΙ": "https://otompritsisuperdeluxe.bandcamp.com/",
+      "THE THIN BASTARDS": "https://www.facebook.com/thinbastards",
+      "SORDEM": "https://www.facebook.com/Sordem"
+    }
   },
   {
     "date": "2017-04-29",
@@ -4660,7 +5314,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-04-29_death-grive-groom-in-vineyards-impedance.jpg"
+    "poster": "2016-2017/2017-04-29_death-grive-groom-in-vineyards-impedance.jpg",
+    "bandLinks": {
+      "IMPEDANCE": "https://soundcloud.com/user-27373899"
+    }
   },
   {
     "date": "2017-04-22",
@@ -4674,7 +5331,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-04-22_conspiracy-of-denial-below-the-bottom.jpg"
+    "poster": "2016-2017/2017-04-22_conspiracy-of-denial-below-the-bottom.jpg",
+    "bandLinks": {
+      "CONSPIRACY OF DENIAL": "https://conspiracyofdenial.bandcamp.com/",
+      "BELOW THE BOTTOM": "https://belowthebottom.bandcamp.com/"
+    }
   },
   {
     "date": "2017-04-07",
@@ -4688,7 +5349,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-04-07_kalpa-pure-violent-hedonism.jpg"
+    "poster": "2016-2017/2017-04-07_kalpa-pure-violent-hedonism.jpg",
+    "bandLinks": {
+      "KALPA": "https://kalpaband.bandcamp.com/",
+      "PURE VIOLENT HEDONISM": "https://www.facebook.com/profile.php?id=100064130495571"
+    }
   },
   {
     "date": "2017-04-01",
@@ -4702,7 +5367,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-04-01_cosmic-plunge-wise-astronomist.jpg"
+    "poster": "2016-2017/2017-04-01_cosmic-plunge-wise-astronomist.jpg",
+    "bandLinks": {
+      "COSMIC PLUNGE": "https://cosmicplunge.bandcamp.com/",
+      "WISE ASTRONOMIST": "https://www.facebook.com/wiseastronomist/"
+    }
   },
   {
     "date": "2017-03-25",
@@ -4716,7 +5385,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-03-25_wish-upon-a-star-punkofonix.jpg"
+    "poster": "2016-2017/2017-03-25_wish-upon-a-star-punkofonix.jpg",
+    "bandLinks": {
+      "WISH UPON A STAR": "https://wishuponastar.bandcamp.com/",
+      "PUNKOFONIX": "https://www.facebook.com/profile.php?id=100047209877998"
+    }
   },
   {
     "date": "2017-03-18",
@@ -4730,7 +5403,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-03-18_shattered-hope-omega-monolith.jpg"
+    "poster": "2016-2017/2017-03-18_shattered-hope-omega-monolith.jpg",
+    "bandLinks": {
+      "SHATTERED HOPE": "https://shatteredhope.bandcamp.com/",
+      "OMEGA MONOLITH": "https://omegamonolith.bandcamp.com/"
+    }
   },
   {
     "date": "2017-03-11",
@@ -4745,7 +5422,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-03-11_raw-noise-apes-noma-melaina-choli.jpg"
+    "poster": "2016-2017/2017-03-11_raw-noise-apes-noma-melaina-choli.jpg",
+    "bandLinks": {
+      "NOMA": "https://nomamincethem.bandcamp.com/"
+    }
   },
   {
     "date": "2017-03-04",
@@ -4759,7 +5439,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-03-04_johnny-carbonaras-fountoukia.jpg"
+    "poster": "2016-2017/2017-03-04_johnny-carbonaras-fountoukia.jpg",
+    "bandLinks": {
+      "JOHNNY CARBONARAS": "https://johnnycarbonaras.bandcamp.com/"
+    }
   },
   {
     "date": "2017-02-24",
@@ -4773,7 +5456,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-02-24_babel-trio-felimormia.jpg"
+    "poster": "2016-2017/2017-02-24_babel-trio-felimormia.jpg",
+    "bandLinks": {
+      "BABEL TRIO": "https://babeltrio.bandcamp.com/"
+    }
   },
   {
     "date": "2017-02-11",
@@ -4802,7 +5488,12 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-02-04_millions-of-dead-tourists-ps-stamps-back-xera.jpg"
+    "poster": "2016-2017/2017-02-04_millions-of-dead-tourists-ps-stamps-back-xera.jpg",
+    "bandLinks": {
+      "MILLIONS OF DEAD TOURISTS": "https://millionsofdeadtourists.bandcamp.com/",
+      "PS STAMPS BACK": "https://psstampsback.bandcamp.com/",
+      "ΞΕΡΑ": "https://weareksera.bandcamp.com/"
+    }
   },
   {
     "date": "2017-01-28",
@@ -4830,7 +5521,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-01-21_circassian-swim-to-cape-sherpa.jpg"
+    "poster": "2016-2017/2017-01-21_circassian-swim-to-cape-sherpa.jpg",
+    "bandLinks": {
+      "CIRCASSIAN": "https://circassian.bandcamp.com/",
+      "SWIM TO CAPE SHERPA": "https://swimtocapesherpa.bandcamp.com/"
+    }
   },
   {
     "date": "2017-01-14",
@@ -4844,7 +5539,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-01-14_ramdat-xefreno-aerostato.jpg"
+    "poster": "2016-2017/2017-01-14_ramdat-xefreno-aerostato.jpg",
+    "bandLinks": {
+      "RAMDAT": "https://ramdat.bandcamp.com/",
+      "ΞΕΦΡΕΝΟ ΑΕΡΟΣΤΑΤΟ": "https://www.facebook.com/franticaerostat/?locale=el_GR"
+    }
   },
   {
     "date": "2017-01-07",
@@ -4858,7 +5557,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2017-01-07_the-art-of-raw-records-and-fer-de-lance.jpg"
+    "poster": "2016-2017/2017-01-07_the-art-of-raw-records-and-fer-de-lance.jpg",
+    "bandLinks": {
+      "THE ART OF RAW RECORDS": "https://theartofrawrecords.bandcamp.com/",
+      "FER DE LANCE": "https://www.youtube.com/channel/UCcJ6dfme6rj-N5EUbL1aoiw/featured"
+    }
   },
   {
     "date": "2016-12-17",
@@ -4872,7 +5575,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2016-12-17_the-steams-mellow-lizard.jpg"
+    "poster": "2016-2017/2016-12-17_the-steams-mellow-lizard.jpg",
+    "bandLinks": {
+      "THE STEAMS": "https://thesteams.bandcamp.com/",
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2016-12-10",
@@ -4886,7 +5593,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2016-12-10_reprisal-sarabante.jpg"
+    "poster": "2016-2017/2016-12-10_reprisal-sarabante.jpg",
+    "bandLinks": {
+      "SARABANTE": "https://sarabante.bandcamp.com/"
+    }
   },
   {
     "date": "2016-11-26",
@@ -4901,7 +5611,12 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2016-11-26_punkofonix-otobritsi-motori-adaeis.jpg"
+    "poster": "2016-2017/2016-11-26_punkofonix-otobritsi-motori-adaeis.jpg",
+    "bandLinks": {
+      "PUNKOFONIX": "https://www.facebook.com/profile.php?id=100047209877998",
+      "ΟΤΟΜΠΡΙΤΣΙ ΜΟΤΟΡΙ": "https://otompritsisuperdeluxe.bandcamp.com/",
+      "ΑΔΑΕΙΣ": "https://adaeis.bandcamp.com/"
+    }
   },
   {
     "date": "2016-11-19",
@@ -4915,7 +5630,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2016-11-19_craang-and-manda-ray.jpg"
+    "poster": "2016-2017/2016-11-19_craang-and-manda-ray.jpg",
+    "bandLinks": {
+      "CRAANG": "https://craang.bandcamp.com/"
+    }
   },
   {
     "date": "2016-11-05",
@@ -4929,7 +5647,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2016-11-05_below-the-bottom-never-trust_v2.jpg"
+    "poster": "2016-2017/2016-11-05_below-the-bottom-never-trust_v2.jpg",
+    "bandLinks": {
+      "BELOW THE BOTTOM": "https://belowthebottom.bandcamp.com/",
+      "NEVER-TRUST": "https://never-trust.bandcamp.com/"
+    }
   },
   {
     "date": "2016-10-29",
@@ -4943,7 +5665,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2016-10-29_hand-and-leg-thymics.jpg"
+    "poster": "2016-2017/2016-10-29_hand-and-leg-thymics.jpg",
+    "bandLinks": {
+      "HAND & LEG": "https://handandleggreece.bandcamp.com/"
+    }
   },
   {
     "date": "2016-10-22",
@@ -4957,7 +5682,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2016-10-22_void-droid-wise-astronomist.jpg"
+    "poster": "2016-2017/2016-10-22_void-droid-wise-astronomist.jpg",
+    "bandLinks": {
+      "VOID DROID": "https://voiddroid.bandcamp.com/",
+      "WISE ASTRONOMIST": "https://www.facebook.com/wiseastronomist/"
+    }
   },
   {
     "date": "2016-10-15",
@@ -4971,7 +5700,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2016-10-15_film-jacket-35-the-thin-bastards.jpg"
+    "poster": "2016-2017/2016-10-15_film-jacket-35-the-thin-bastards.jpg",
+    "bandLinks": {
+      "FILM JACKET 35": "https://filmjacket35.bandcamp.com/",
+      "THE THIN BASTARDS": "https://www.facebook.com/thinbastards"
+    }
   },
   {
     "date": "2016-10-05",
@@ -4985,7 +5718,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2016-2017/2016-10-05_fox-devils-wild-dirty-dancing.jpg"
+    "poster": "2016-2017/2016-10-05_fox-devils-wild-dirty-dancing.jpg",
+    "bandLinks": {
+      "ΝΤΕΡΤΙ DANCING": "https://ntertidancing.bandcamp.com/"
+    }
   },
   {
     "date": "2016-09-10",
@@ -5025,7 +5761,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2016-05-13_burn-the-sun-wise-astronomist.jpg"
+    "poster": "2015-2016/2016-05-13_burn-the-sun-wise-astronomist.jpg",
+    "bandLinks": {
+      "BURN THE SUN": "https://burnthesun.bandcamp.com/",
+      "WISE ASTRONOMIST": "https://www.facebook.com/wiseastronomist/"
+    }
   },
   {
     "date": "2016-05-07",
@@ -5054,7 +5794,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2016-04-23_the-kangoors-lollipop.jpg"
+    "poster": "2015-2016/2016-04-23_the-kangoors-lollipop.jpg",
+    "bandLinks": {
+      "THE KANGOORS": "https://www.facebook.com/pages/The-Kangoors/1438991489651364"
+    }
   },
   {
     "date": "2016-04-09",
@@ -5068,7 +5811,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2016-04-09_kamikazi-otobritsi-motori.jpg"
+    "poster": "2015-2016/2016-04-09_kamikazi-otobritsi-motori.jpg",
+    "bandLinks": {
+      "KAMIKAZI": "https://kamikazi.bandcamp.com/",
+      "ΟΤΟΜΠΡΙΤΣΙ ΜΟΤΟΡΙ": "https://otompritsisuperdeluxe.bandcamp.com/"
+    }
   },
   {
     "date": "2016-04-03",
@@ -5083,7 +5830,12 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2016-04-03_corpses-cosmic-plunge_v2.jpg"
+    "poster": "2015-2016/2016-04-03_corpses-cosmic-plunge_v2.jpg",
+    "bandLinks": {
+      "WHAM JAH": "https://whamjah.bandcamp.com/",
+      "KOSTADIS": "https://kostadis.bandcamp.com/",
+      "DEAD GUM": "https://deadgum.bandcamp.com/"
+    }
   },
   {
     "date": "2016-03-26",
@@ -5097,7 +5849,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2016-03-26_procrastinate-outreign.jpg"
+    "poster": "2015-2016/2016-03-26_procrastinate-outreign.jpg",
+    "bandLinks": {
+      "OUTREIGN": "https://outreign.bandcamp.com/"
+    }
   },
   {
     "date": "2016-03-19",
@@ -5111,7 +5866,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2016-03-19_the-buchannons-thymics.jpg"
+    "poster": "2015-2016/2016-03-19_the-buchannons-thymics.jpg",
+    "bandLinks": {
+      "THE BUCHANNONS": "https://thebuchannons.bandcamp.com/"
+    }
   },
   {
     "date": "2016-03-12",
@@ -5125,7 +5883,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2016-03-12_koonoopomana-mellow-lizard.jpg"
+    "poster": "2015-2016/2016-03-12_koonoopomana-mellow-lizard.jpg",
+    "bandLinks": {
+      "KOONOOPOMANA": "https://koonoopomana.bandcamp.com/",
+      "MELLOW LIZARD": "https://mellowlizard.bandcamp.com/"
+    }
   },
   {
     "date": "2016-03-04",
@@ -5139,7 +5901,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2016-03-04_wham-jah-kostadis-deadgum.jpg"
+    "poster": "2015-2016/2016-03-04_wham-jah-kostadis-deadgum.jpg",
+    "bandLinks": {
+      "CORPSES": "https://corpses.bandcamp.com/",
+      "COSMIC PLUNGE": "https://cosmicplunge.bandcamp.com/"
+    }
   },
   {
     "date": "2016-02-27",
@@ -5153,7 +5919,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2016-02-27_mavro-gala-dirty-wombs.jpg"
+    "poster": "2015-2016/2016-02-27_mavro-gala-dirty-wombs.jpg",
+    "bandLinks": {
+      "DIRTY WOMBS": "https://dirtywombs.bandcamp.com/"
+    }
   },
   {
     "date": "2016-02-06",
@@ -5181,7 +5950,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2016-01-30_kataxnia-reprisal.jpg"
+    "poster": "2015-2016/2016-01-30_kataxnia-reprisal.jpg",
+    "bandLinks": {
+      "KATAXNIA": "https://kataxnia.bandcamp.com/"
+    }
   },
   {
     "date": "2016-01-23",
@@ -5195,7 +5967,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2016-01-23_rita-moss-last-days-of-sex_v2.jpg"
+    "poster": "2015-2016/2016-01-23_rita-moss-last-days-of-sex_v2.jpg",
+    "bandLinks": {
+      "RITA MOSS": "https://ritamosss.bandcamp.com/music",
+      "LAST DAYS OF SEX": "https://soundcloud.com/lastdaysofsex"
+    }
   },
   {
     "date": "2016-01-16",
@@ -5209,7 +5985,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2016-01-16_swim-to-cape-sherpa-snap.jpg"
+    "poster": "2015-2016/2016-01-16_swim-to-cape-sherpa-snap.jpg",
+    "bandLinks": {
+      "SWIM TO CAPE SHERPA": "https://swimtocapesherpa.bandcamp.com/"
+    }
   },
   {
     "date": "2015-12-19",
@@ -5223,7 +6002,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2015-12-19_axaireftoi-mankula.jpg"
+    "poster": "2015-2016/2015-12-19_axaireftoi-mankula.jpg",
+    "bandLinks": {
+      "MANAKULA": "https://www.facebook.com/manakulachania"
+    }
   },
   {
     "date": "2015-12-05",
@@ -5237,7 +6019,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2015-12-05_nerrves-project-mk-ultra.jpg"
+    "poster": "2015-2016/2015-12-05_nerrves-project-mk-ultra.jpg",
+    "bandLinks": {
+      "NERRVES": "https://nerrves.bandcamp.com/"
+    }
   },
   {
     "date": "2015-11-28",
@@ -5251,7 +6036,10 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2015-11-28_wise-astronomist-thymics.jpg"
+    "poster": "2015-2016/2015-11-28_wise-astronomist-thymics.jpg",
+    "bandLinks": {
+      "WISE ASTRONOMIST": "https://www.facebook.com/wiseastronomist/"
+    }
   },
   {
     "date": "2015-11-14",
@@ -5265,7 +6053,11 @@ export const events: Event[] = [
     "organiser": [
       "stoa60"
     ],
-    "poster": "2015-2016/2015-11-14_chronoboros-below-the-bottom.jpg"
+    "poster": "2015-2016/2015-11-14_chronoboros-below-the-bottom.jpg",
+    "bandLinks": {
+      "CHRONOBOROS": "https://chronoboros.bandcamp.com/",
+      "BELOW THE BOTTOM": "https://belowthebottom.bandcamp.com/"
+    }
   },
   {
     "date": "2015-10-03",
